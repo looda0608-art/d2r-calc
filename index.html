@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>디아2 레저렉션 계산기 | 패캐·패힛·패블럭·공속 프레임 + 룬 업그레이드·룬워드 + 거래 수수료</title>
+<meta name="description" content="디아블로2 레저렉션(D2R) 통합 계산기. 직업별 시전속도(FCR)·타격회복(FHR)·막기속도(FBR) 브레이크포인트와 다음 프레임까지 필요한 수치, 무기 공속(WSM)·파나티시즘·버스트오브스피드까지 반영한 공격속도(IAS) 프레임, 엘~조드 룬 업그레이드 조합과 제작 가능한 룬워드, 카오스큐브 CP·현금 환산과 거래 수수료 실수령액을 로그인 없이 바로 계산합니다.">
+<meta name="keywords" content="디아2 계산기, 디아블로2 레저렉션 계산기, 패캐 계산기, 패힛 계산기, 패블럭, FCR 브레이크포인트, FHR, FBR, 공속 계산기, IAS 계산기, 무기 공속, WSM, 파나티시즘, 버스트오브스피드, 룬 업그레이드, 룬 조합, 룬워드, 영혼, 통찰, 수수께끼, 무한, 콜투암스, 카오스큐브 CP, CP 시세, 거래 수수료, 실수령">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="디아2 레저렉션 계산기">
+<meta name="theme-color" content="#0b101b">
+<link rel="canonical" href="https://looda0608-art.github.io/d2r-calc/">
+
+<!-- 검색엔진 소유확인 (Google Search Console / 네이버 서치어드바이저) -->
+<meta name="google-site-verification" content="NUF4fiMq0T3cERy-iq_B7KkY7V-pi--slnQC7ZoZkrg" />
+<meta name="naver-site-verification" content="a16dbe80e89e8d970fc5b7e8a5c85c16edbacf37" />
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="디아2 레저렉션 계산기">
+<meta property="og:title" content="디아2 레저렉션 계산기 | 패캐·패힛·패블럭·공속 프레임·룬·거래 수수료">
+<meta property="og:description" content="직업별 FCR·FHR·FBR 브레이크포인트, 무기 공속까지 반영한 IAS 프레임, 엘~조드 룬 조합과 룬워드 제작 판정, 카오스큐브 CP·현금 환산까지 한 페이지에서 계산합니다.">
+<meta property="og:url" content="https://looda0608-art.github.io/d2r-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="디아2 레저렉션 계산기 | 프레임·룬·거래 수수료">
+<meta name="twitter:description" content="패캐·패힛·패블럭·공속 프레임 계산과 룬 업그레이드, CP 환산까지 로그인 없이 무료로.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1220'/%3E%3Ctext x='50' y='72' font-size='56' text-anchor='middle'%3E%E2%9A%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "디아2 레저렉션 계산기",
+      "alternateName": "D2R 프레임·룬·거래 수수료 계산기",
+      "url": "https://looda0608-art.github.io/d2r-calc/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android, iOS, Windows, macOS",
+      "inLanguage": "ko",
+      "description": "디아블로2 레저렉션의 직업별 시전속도(FCR)·타격회복(FHR)·막기속도(FBR) 브레이크포인트와 공격속도(IAS) 프레임, 룬 업그레이드 조합·룬워드 제작 판정, 카오스큐브 CP·현금 환산과 거래 수수료 실수령액을 계산하는 무료 웹 계산기.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "7직업 + 변신·흡혈귀 형태별 FCR·FHR·FBR 브레이크포인트",
+        "현재 프레임·다음 프레임까지 필요한 %·전체 구간표 하이라이트",
+        "무기 기본 공속(WSM)·장비 공속·파나티시즘·버스트오브스피드·늑대인간·프렌지 반영 IAS 프레임",
+        "엘(1)~조드(33) 룬 업그레이드 필요 수량과 보석 계산",
+        "보유 룬으로 제작 가능한 룬워드 판정",
+        "카오스큐브 CP ↔ 현금 환산과 수수료 차감 실수령액"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "패캐 105%와 104%는 프레임이 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "다릅니다. 원소술사 일반 주문은 63%부터 9프레임, 105%부터 8프레임입니다. 104%는 8프레임에 도달하지 못해 9프레임으로 동작합니다. 브레이크포인트 수치를 정확히 맞추는 것이 중요합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "무기 공속(WSM)이 왜 중요한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "장비 공속은 120×IAS÷(120+IAS)로 감소 환산된 뒤 무기 고유 공속(WSM)이 더해집니다. 페이즈 블레이드(WSM -30)는 같은 공속 수치에서도 썬더 몰(WSM +20)보다 50만큼 유리하게 시작합니다. 그래서 무기를 바꾸면 필요한 공속 수치도 함께 바뀝니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "룬 업그레이드에 보석이 필요한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "엘~오르트는 같은 룬 3개만으로 올라가지만, 주울부터는 같은 룬 3개에 지정 보석 1개가 필요하고, 풀부터는 같은 룬 2개에 보석 1개가 필요합니다. 조드가 최종 등급이라 조드 다음 조합은 없습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "카오스큐브 CP는 현금으로 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "사이트 정가 충전은 1:1이지만, 회원 간 거래 시세는 시장에 따라 달라집니다. 2026년 12월 중순 거래 시세는 10만 CP에 약 4만 9천 원대였습니다. 이 계산기는 시세를 직접 입력해 실수령액을 계산합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- Google tag (gtag.js) — GA4 방문자 추적 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+
+<style>
+:root{
+  --bg:#0a0e18; --bg2:#0f1526; --card:#121a2c; --card2:#162034; --line:#233047;
+  --text:#e8eefb; --muted:#93a3bd; --gold:#f0c46a; --blue:#5aa9ff; --green:#4ade80; --red:#f87171; --purple:#a78bfa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#16233c 0%,var(--bg) 60%);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:20px 14px 60px}
+header.top{text-align:center;padding:26px 8px 10px}
+header.top h1{font-size:1.5rem;margin:0 0 8px;letter-spacing:-.5px}
+header.top h1 .em{color:var(--gold)}
+header.top p{margin:0;color:var(--muted);font-size:.9rem}
+nav.tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+  background:rgba(10,14,24,.92);backdrop-filter:blur(8px);padding:8px 0 10px;margin:12px 0 4px;border-bottom:1px solid var(--line)}
+nav.tabs button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  border-radius:10px;padding:9px 4px;font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s}
+nav.tabs button .ico{display:block;font-size:1.05rem;margin-bottom:2px}
+nav.tabs button[aria-selected="true"]{background:linear-gradient(180deg,#1d3b66,#16294a);color:#fff;border-color:#2f5da0;box-shadow:0 0 0 1px rgba(90,169,255,.25)}
+.panel{display:none;animation:fade .2s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;
+  padding:16px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h2{font-size:1.05rem;margin:0 0 4px}
+.card h2 .em{color:var(--gold)}
+.card .sub{color:var(--muted);font-size:.82rem;margin:0 0 14px}
+label.f{display:block;font-size:.78rem;color:var(--muted);margin:12px 0 5px;font-weight:600;letter-spacing:.2px}
+select,input[type=number],input[type=text]{width:100%;background:#0c1424;color:var(--text);border:1px solid var(--line);
+  border-radius:10px;padding:11px 12px;font-size:.95rem;font-family:inherit;appearance:none}
+select{background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%2393a3bd' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+select:focus,input:focus{outline:none;border-color:#3b6fb8;box-shadow:0 0 0 3px rgba(59,111,184,.2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:430px){.row3{grid-template-columns:1fr 1fr}}
+.result{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+@media(max-width:520px){.result{grid-template-columns:1fr 1fr}}
+.stat{background:#0d1626;border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.stat .k{font-size:.7rem;color:var(--muted);letter-spacing:.2px}
+.stat .v{font-size:1.45rem;font-weight:800;color:var(--gold);line-height:1.25;margin-top:2px;word-break:break-all}
+.stat .v.small{font-size:1.05rem}
+.stat .n{font-size:.68rem;color:var(--muted)}
+.stat.hl{border-color:#3c6ea9;background:#10233d}
+.stat.dim .v{color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:340px}
+th,td{padding:9px 10px;text-align:center;border-bottom:1px solid #1b273c;white-space:nowrap}
+th{background:#0d1626;color:var(--muted);font-weight:600;font-size:.75rem;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tr.cur td{background:rgba(240,196,106,.14);color:var(--gold);font-weight:700}
+tr.cur td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+tr.next td{background:rgba(90,169,255,.10);color:#cfe3ff}
+tr.dim td{opacity:.55}
+.badge{display:inline-block;font-size:.68rem;padding:2px 7px;border-radius:999px;background:#1c2b45;color:var(--muted);margin-left:6px;vertical-align:middle}
+.badge.ok{background:rgba(74,222,128,.15);color:var(--green)}
+.badge.no{background:rgba(248,113,113,.15);color:var(--red)}
+.hint{font-size:.76rem;color:var(--muted);margin-top:10px;line-height:1.55}
+.note{border-left:3px solid var(--gold);background:rgba(240,196,106,.07);padding:10px 12px;border-radius:0 10px 10px 0;
+  font-size:.79rem;color:#d8c9a6;margin-top:14px}
+.runeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:12px}
+.rune{background:#0d1626;border:1px solid var(--line);border-radius:10px;padding:7px 8px}
+.rune .rn{font-size:.75rem;font-weight:700;display:flex;justify-content:space-between;gap:4px}
+.rune .rn i{color:var(--muted);font-style:normal;font-size:.65rem}
+.rune input{padding:5px 8px;font-size:.85rem;margin-top:4px;text-align:center;border-radius:7px}
+.rune.has{border-color:#2f6b47;background:#0c1a16}
+.rune.has .rn b{color:var(--green)}
+.rw{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid #1b273c;font-size:.85rem}
+.rw:last-child{border-bottom:none}
+.rw .nm{font-weight:700}
+.rw .runs{color:var(--muted);font-size:.76rem;margin-top:2px}
+.rw .st{white-space:nowrap;font-size:.76rem;font-weight:700}
+.rw .st.ok{color:var(--green)}
+.rw .st.no{color:var(--red)}
+.scrollbox{max-height:420px;overflow-y:auto;padding-right:4px}
+details summary{cursor:pointer;color:var(--blue);font-size:.83rem;margin-top:10px}
+details p{font-size:.83rem;color:var(--muted)}
+h3.sec{font-size:1rem;margin:26px 0 8px;color:#cfe0ff}
+h3.sec::before{content:"◆";color:var(--gold);font-size:.7rem;margin-right:7px;vertical-align:2px}
+article p,article li{font-size:.87rem;color:#c3cfe2}
+article ul{padding-left:18px}
+footer{text-align:center;color:var(--muted);font-size:.76rem;padding:28px 8px 10px;line-height:1.8}
+footer a{color:var(--muted);text-decoration:underline}
+.chain{font-size:.82rem;color:#c3cfe2;background:#0d1626;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;line-height:1.9}
+.chain b{color:var(--gold)}
+.gemtag{display:inline-block;background:#2a1f3d;color:#c9b8ff;border-radius:6px;padding:1px 6px;font-size:.72rem;margin-left:4px}
+.copybox{width:100%;background:#0d1626;border:1px dashed var(--line);border-radius:10px;padding:10px;color:#cfe3ff;font-size:.78rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:10px}
+.switchline{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:.82rem;color:var(--muted)}
+.switchline input{width:18px;height:18px;accent-color:#3b6fb8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>⚔️ 디아2 레저렉션 <span class="em">통합 계산기</span></h1>
+  <p>패캐·패힛·패블럭 프레임 · 공격속도(IAS) · 룬 조합·룬워드 · CP·거래 수수료</p>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="frame"><span class="ico">⏱️</span>프레임</button>
+  <button role="tab" aria-selected="false" data-tab="ias"><span class="ico">⚡</span>공격속도</button>
+  <button role="tab" aria-selected="false" data-tab="rune"><span class="ico">🔮</span>룬·룬워드</button>
+  <button role="tab" aria-selected="false" data-tab="trade"><span class="ico">💰</span>거래 수수료</button>
+</nav>
+
+<!-- ================= 1. FRAME ================= -->
+<section class="panel active" id="panel-frame">
+  <div class="card">
+    <h2>⏱️ 시전·타격회복·막기 <span class="em">프레임 계산기</span></h2>
+    <p class="sub">직업과 형태를 고르고 장비 수치를 입력하면 현재 프레임과 다음 구간까지 필요한 수치를 바로 보여줍니다.</p>
+
+    <div class="row2">
+      <div>
+        <label class="f" for="fClass">직업</label>
+        <select id="fClass"></select>
+      </div>
+      <div>
+        <label class="f" for="fKind">계산 종류</label>
+        <select id="fKind">
+          <option value="fcr">시전 속도 (FCR · 패캐)</option>
+          <option value="fhr">타격 회복 (FHR · 패힛)</option>
+          <option value="fbr">막기 속도 (FBR · 패블럭)</option>
+        </select>
+      </div>
+    </div>
+
+    <label class="f" for="fProfile">형태 · 장비 조건</label>
+    <select id="fProfile"></select>
+
+    <label class="f" for="fValue">장비에서 오는 합계 수치 (%)</label>
+    <input id="fValue" type="number" inputmode="numeric" min="0" max="999" step="1" value="0" placeholder="예: 105">
+
+    <div class="result" id="fResult"></div>
+    <div class="hint" id="fHint"></div>
+    <div class="tablewrap" id="fTable"></div>
+    <div class="note" id="fNote"></div>
+  </div>
+</section>
+
+<!-- ================= 2. IAS ================= -->
+<section class="panel" id="panel-ias">
+  <div class="card">
+    <h2>⚡ 공격 속도 <span class="em">(IAS) 프레임 계산기</span></h2>
+    <p class="sub">빌드를 고르면 무기 종류에 맞는 프레임 표를 사용합니다. 무기를 바꾸면 무기 고유 공속(WSM)만 입력하면 됩니다.</p>
+
+    <label class="f" for="iPreset">빌드 프리셋</label>
+    <select id="iPreset"></select>
+
+    <div class="row2">
+      <div>
+        <label class="f" for="iWeapon">무기 (기본 공속 WSM)</label>
+        <select id="iWeapon"></select>
+      </div>
+      <div>
+        <label class="f" for="iWsm">무기 고유 공속(WSM)</label>
+        <input id="iWsm" type="number" inputmode="numeric" step="1" value="-30">
+      </div>
+    </div>
+
+    <label class="f" for="iIas">장비 공속 증가 합계 (%) — 무기·방어구 전부 더해서 입력</label>
+    <input id="iIas" type="number" inputmode="numeric" min="0" max="400" step="1" value="0" placeholder="예: 72">
+
+    <div class="row2">
+      <div>
+        <label class="f" for="iFana">파나티시즘 레벨 <span id="iFanaTag" class="badge">광신 오라</span></label>
+        <input id="iFana" type="number" inputmode="numeric" min="0" max="60" step="1" value="0">
+      </div>
+      <div>
+        <label class="f" for="iBos">버스트 오브 스피드 레벨</label>
+        <input id="iBos" type="number" inputmode="numeric" min="0" max="60" step="1" value="0">
+      </div>
+    </div>
+    <div class="row2">
+      <div>
+        <label class="f" for="iWolf">늑대인간(Werewolf) 레벨</label>
+        <input id="iWolf" type="number" inputmode="numeric" min="0" max="80" step="1" value="0">
+      </div>
+      <div>
+        <label class="f" for="iFrenzy">프렌지(Frenzy) 레벨</label>
+        <input id="iFrenzy" type="number" inputmode="numeric" min="0" max="60" step="1" value="0">
+      </div>
+    </div>
+
+    <div class="result" id="iResult"></div>
+    <div class="hint" id="iHint"></div>
+    <div class="tablewrap" id="iTable"></div>
+    <div class="note" id="iNote"></div>
+  </div>
+</section>
+
+<!-- ================= 3. RUNE ================= -->
+<section class="panel" id="panel-rune">
+  <div class="card">
+    <h2>🔮 룬 업그레이드 · <span class="em">룬워드 제작 판정</span></h2>
+    <p class="sub">가진 룬을 입력하면 만들 수 있는 상위 룬과 룬워드, 필요한 보석까지 계산합니다. (엘=1 … 조드=33)</p>
+
+    <div class="runeGrid" id="runeGrid"></div>
+    <div class="switchline">
+      <input id="gemOk" type="checkbox" checked>
+      <label for="gemOk" style="margin:0">보석(최하급~상급)은 충분히 있다고 가정</label>
+    </div>
+
+    <label class="f" for="runeTarget">목표 룬 (조합 경로 계산)</label>
+    <select id="runeTarget"></select>
+    <div class="chain" id="runeChain"></div>
+
+    <div class="result" id="runeResult"></div>
+  </div>
+
+  <div class="card">
+    <h2>🗡️ 제작 가능한 <span class="em">룬워드</span></h2>
+    <p class="sub">위에서 입력한 보유 룬을 기준으로 판정합니다. 룬이 모자라면 아래쪽에 부족한 룬이 표시됩니다.</p>
+    <div class="scrollbox" id="rwList"></div>
+  </div>
+</section>
+
+<!-- ================= 4. TRADE ================= -->
+<section class="panel" id="panel-trade">
+  <div class="card">
+    <h2>💰 카오스큐브 CP · <span class="em">거래 수수료 계산기</span></h2>
+    <p class="sub">CP 판매·현금 판매·플랫폼 중개 어느 쪽이든 수수료를 빼고 실제로 손에 남는 금액을 계산합니다.</p>
+
+    <div class="row2">
+      <div>
+        <label class="f" for="tAmount">판매 금액</label>
+        <input id="tAmount" type="number" inputmode="numeric" min="0" step="1" value="100000">
+      </div>
+      <div>
+        <label class="f" for="tUnit">단위</label>
+        <select id="tUnit">
+          <option value="cp">CP (카오스큐브)</option>
+          <option value="krw">원 (현금)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label class="f" for="tFee">거래 수수료 (%)</label>
+        <input id="tFee" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="5">
+      </div>
+      <div>
+        <label class="f" for="tBroker">중개 플랫폼 수수료 (%) <span class="badge">현금 거래</span></label>
+        <input id="tBroker" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="0">
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label class="f" for="tRate">CP 시세 (원 / 10만 CP)</label>
+        <input id="tRate" type="number" inputmode="numeric" min="1000" step="100" value="49800">
+      </div>
+      <div>
+        <label class="f" for="tFlat">정산·출금 수수료 (원)</label>
+        <input id="tFlat" type="number" inputmode="numeric" min="0" step="100" value="0">
+      </div>
+    </div>
+
+    <div class="result" id="tResult"></div>
+    <div class="hint" id="tHint"></div>
+    <div class="note">CP 시세는 거래 시점·래더/스탠다드·거래량에 따라 매일 달라집니다. 기본값은 2026-12-14 시세 기준이니, 거래 전 시세를 확인해 직접 수정하세요. 사이트 정가 충전은 1 CP = 1원입니다.</div>
+  </div>
+</section>
+
+<!-- ================= CONTENT ================= -->
+<article>
+  <h3 class="sec">프레임 계산 원리 — 왜 1% 차이로 프레임이 갈리나</h3>
+  <p>디아블로2 레저렉션은 1초를 25프레임으로 나눈 2D 애니메이션 위에서 동작합니다. 그래서 시전·공격·회복 애니메이션의 길이는 항상 정수 프레임이고, 속도 증가 수치는 정해진 구간(브레이크포인트)을 넘어야만 실제 프레임이 하나 줄어듭니다. 원소술사 일반 주문은 63%에서 9프레임, 104%까지는 그대로 9프레임이고 105%가 되어야 8프레임이 됩니다. 104%와 105% 사이에는 체감 차이가 없지만, 105%를 맞추면 초당 시전 횟수가 약 11% 늘어납니다. 장비를 맞출 때 “조금 더”가 아니라 “정확히 이 수치”를 노려야 하는 이유입니다.</p>
+  <p>공격 속도(IAS)는 한 단계가 더 있습니다. 장비 공속은 먼저 <b>120 × IAS ÷ (120 + IAS)</b>로 감소 환산되고(20%→17, 60%→40, 120%→60, 200%→75), 여기에 무기 고유 공속(WSM)이 빼지고 스킬이 주는 공속(파나티시즘·버스트오브스피드·늑대인간·프렌지)이 그대로 더해집니다. 이 합을 EIAS라고 부르고, 최종 프레임은 <b>⌈256 × 기본 프레임 ÷ (애니메이션 속도 × (100+EIAS) ÷ 100)⌉ - 1</b>로 계산합니다. 무기의 WSM이 다르면 같은 공속 수치라도 결과가 달라지는 이유가 여기에 있습니다.</p>
+
+  <h3 class="sec">직업별 핵심 팁</h3>
+  <ul>
+    <li><b>원소술사(소서리스)</b> — 번개·연쇄 번개는 다른 주문보다 훨씬 느린 표를 씁니다. 체라소서는 117%(12프레임)와 194%(11프레임)가 핵심이고, 눈보라·화염구·순간이동은 일반 표의 105%(8프레임)를 봅니다. 200%까지 가면 7프레임이지만 실질 피해량보다 생존·마나가 먼저일 때가 많습니다.</li>
+    <li><b>성기사(팔라딘)</b> — 해머딘은 125%에서 9프레임이 최종 구간입니다. 질딘·스마이트딘은 무기 1자루 기준 표를 쓰고, 페이즈 블레이드(WSM -30)가 가장 유리합니다. 파나티시즘을 직접 쓰면 오라 수치만큼 필요한 장비 공속이 줄어듭니다.</li>
+    <li><b>야만용사(바바리안)</b> — 휠윈드는 무기 종류와 무관하게 4프레임이 사실상 상한입니다. 프렌지는 쌍수 두 자루의 WSM 평균을 쓰므로 같은 무기를 두 자루 드는 것이 계산과 맞아떨어집니다.</li>
+    <li><b>아마존</b> — 자벨마는 창 계열(1HT) 투척 표, 활아마는 활 표를 봅니다. 스트레이프·발키리는 연속 타격이라 첫 타와 이후 타의 프레임이 다르게 표시됩니다.</li>
+    <li><b>암살자(어쌔신)</b> — 덫(번개 파수기·불의 파도) 설치 속도는 패캐가 아니라 공속 계열입니다. 무기 WSM이 그대로 반영되니 루닉 탤런(-30)이나 페이즈 블레이드가 유리합니다.</li>
+    <li><b>강령술사(네크로맨서)</b> — 본스피릿·본스피어는 성기사와 같은 표(125% = 9프레임)를 씁니다. 소환 네크는 패캐보다 패힛으로 스턴락을 줄이는 편이 좋습니다.</li>
+    <li><b>드루이드</b> — 인간 형태는 163%(10프레임)가 최종 구간이고, 늑대인간은 변신 상태에서 별도 표(157% = 9프레임)를 씁니다. 늑대인간 스킬 레벨 자체가 공속을 올려주므로 레벨을 함께 반영하세요.</li>
+  </ul>
+
+  <h3 class="sec">룬 사다리와 보석 조합</h3>
+  <p>룬은 엘(1)부터 조드(33)까지 33단계입니다. 엘~오르트는 같은 룬 3개만 넣으면 한 단계 올라가고, 주울(10)부터는 같은 룬 3개에 지정 보석 1개가 추가됩니다. 풀(21)부터는 같은 룬 2개에 보석 1개면 되고, 조드가 마지막이라 그 다음 조합은 없습니다. 보석은 최하급 → 하급 → 일반 → 상급 순서로 요구 등급이 올라가고, 종류는 토파즈·자수정·사파이어·루비·에메랄드·다이아몬드 순으로 돌아갑니다.</p>
+  <p>실전에서는 “룬을 모아 상위 룬을 만든다”보다 “하위 룬 여러 개를 팔아 상위 룬 하나를 산다”가 효율적인 경우가 많습니다. 조합은 같은 룬 3개(또는 2개)를 태우기 때문에 수량 대비 손실이 크기 때문입니다. 이 계산기는 조합에 필요한 최소 재료를 보여주고, 보유 룬으로 바로 만들 수 있는 룬워드를 표시해 그 판단을 돕습니다.</p>
+
+  <h3 class="sec">거래 수수료와 CP 환산</h3>
+  <p>카오스큐브(카큐)는 사이트 전용 화폐인 CP로 아이템을 거래합니다. 거래가 성사되면 판매 대금에서 약 5%의 수수료가 빠지고, 남은 CP는 사이트 안에서만 쓸 수 있습니다. 현금화하려면 회원 간 거래(중고나라·트레디아·매니아 등)를 거치는데, 이때 시세는 10만 CP당 4만 원대 후반에서 형성됩니다. 사이트 정가 충전이 1 CP = 1원이라는 점을 감안하면, 시세로 CP를 구매하는 쪽이 훨씬 저렴합니다.</p>
+  <p>반대로 물건을 팔아 현금을 만드는 경우에는 ① 아이템 판매가(CP) → ② 카큐 수수료 5% 차감 → ③ 남은 CP × 시세 → ④ 중개·정산 수수료 차감 순서로 계산해야 실제 수령액이 나옵니다. 이 계산기는 이 4단계를 한 번에 계산합니다.</p>
+
+  <h3 class="sec">자주 묻는 질문 (FAQ)</h3>
+  <details><summary>패캐 1% 차이로 정말 차이가 없나요?</summary><p>구간을 넘지 못하면 프레임이 그대로라 체감 차이가 거의 없습니다. 다만 구간을 넘긴 순간에는 초당 행동 횟수가 한 번에 늘어나므로, 장비를 한 개 더 맞추기 전에 “지금 구간에서 몇 %가 남았는지”를 먼저 확인하는 편이 좋습니다.</p></details>
+  <details><summary>패힛은 얼마나 맞춰야 하나요?</summary><p>사냥에서는 86% 부근(원소술사 7프레임, 성기사 4프레임)이 무난하고, PvP나 근접 빌드는 그 이상을 노립니다. 최대 HP의 1/12 이상 피해를 받으면 경직이 걸리므로, 몬스터가 강한 지역에서는 패힛이 사망률을 크게 바꿉니다.</p></details>
+  <details><summary>무기를 바꿨더니 필요한 공속이 달라졌어요.</summary><p>정상입니다. 공속 계산에는 무기 고유 공속(WSM)이 포함되기 때문에 페이즈 블레이드(-30)와 썬더 몰(+20)은 같은 장비 공속에서도 결과가 크게 다릅니다. 계산기에서 무기를 고르면 WSM이 자동 입력됩니다.</p></details>
+  <details><summary>룬워드를 만들려면 소켓은 몇 개인가요?</summary><p>룬워드마다 요구 소켓 수가 정해져 있고, 순서까지 정확히 넣어야 합니다. 이 계산기의 룬워드 목록에 요구 룬과 소켓 수를 함께 표시했으니, 베이스 아이템의 최대 소켓 수와 비교해 준비하세요.</p></details>
+  <details><summary>CP 시세는 어디서 확인하나요?</summary><p>카오스큐브 내 거래 게시판, 트레디아 통합 거래, 겜스닥 같은 시세 사이트에서 확인할 수 있습니다. 래더 초반과 후반의 차이가 크므로, 거래 직전에 확인해 계산기의 CP 시세를 수정하는 것이 정확합니다.</p></details>
+
+  <h3 class="sec">데이터 출처와 면책</h3>
+  <p>패캐·패힛·패블럭 브레이크포인트는 디아블로2 레저렉션 게임 데이터 기반 공개 자료(트레디아 브레이크포인트 표 등)를 정리했고, 공격속도 프레임은 D2R 3.3 애니메이션 시퀀스 데이터와 공개 공속 계산기(Warren1001 IAS Calculator)의 계산 모델을 사용해 빌드별 표를 미리 계산해 두었습니다. 룬 조합은 호라드림의 함 조합표를 따랐습니다. 게임 업데이트로 수치가 바뀔 수 있으며, 이 계산기는 참고용입니다.</p>
+  <p>이 페이지는 블리자드 엔터테인먼트와 무관한 비공식 팬 도구입니다. Diablo, Diablo II: Resurrected 및 관련 명칭·이미지의 권리는 블리자드에 있습니다. 게임 내 거래·현금 거래는 각 사이트의 약관과 관련 법령을 따르며, 거래로 발생하는 손실에 대해 이 페이지는 책임지지 않습니다.</p>
+</article>
+
+<footer>
+  <p>디아2 레저렉션 통합 계산기 · <a href="https://looda0608-art.github.io/">다른 웹 계산기 모아보기</a></p>
+  <p>로그인·회원가입 없이 무료로 사용할 수 있습니다.</p>
+</footer>
+</div>
+
+<script>
+const IAS = {"presets":{"pal_zeal_1hs":{"weaponType":"ONE_HANDED_SWINGING","wsm":-30,"table":[[-60,"(18)+37"],[-59,"(18)+36"],[-58,"(17)+35"],[-57,"(17)+34"],[-56,"(16)+34"],[-55,"(16)+33"],[-54,"(16)+32"],[-53,"(15)+31"],[-51,"(15)+30"],[-50,"(14)+29"],[-48,"(14)+28"],[-46,"(13)+27"],[-44,"(13)+26"],[-42,"(13)+25"],[-41,"(12)+25"],[-39,"(12)+24"],[-37,"(12)+23"],[-36,"(11)+23"],[-34,"(11)+22"],[-31,"(11)+21"],[-29,"(10)+21"],[-28,"(10)+20"],[-25,"(10)+19"],[-21,"(9)+19"],[-20,"(9)+18"],[-16,"(9)+17"],[-12,"(8)+17"],[-11,"(8)+16"],[-6,"(8)+15"],[0,"(7)+14"],[8,"(7)+13"],[16,"(7)+12"],[17,"(6)+12"],[25,"(6)+11"],[37,"(6)+10"],[41,"(5)+10"],[50,"(5)+9"],[67,"(5)+8"],[75,"(4)+8"]]},"pal_smite_1hs":{"weaponType":"ONE_HANDED_SWINGING","wsm":-30,"table":[[-60,"30"],[-59,"29"],[-58,"28"],[-57,"27"],[-55,"26"],[-53,"25"],[-51,"24"],[-50,"23"],[-47,"22"],[-45,"21"],[-42,"20"],[-39,"19"],[-36,"18"],[-33,"17"],[-29,"16"],[-25,"15"],[-19,"14"],[-14,"13"],[-7,"12"],[0,"11"],[10,"10"],[21,"9"],[34,"8"],[50,"7"],[72,"6"]]},"bar_ww_1hs":{"weaponType":"ONE_HANDED_SWINGING","wsm":-30,"table":[[-60,"17"],[-58,"16"],[-55,"15"],[-53,"14"],[-49,"13"],[-46,"12"],[-41,"11"],[-36,"10"],[-29,"9"],[-21,"8"],[-12,"7"],[1,"6"],[17,"5"],[41,"4"]]},"bar_ww_2hs":{"weaponType":"TWO_HANDED_SWORD","wsm":5,"table":[[-59,"19"],[-57,"18"],[-55,"17"],[-52,"16"],[-49,"15"],[-46,"14"],[-42,"13"],[-38,"12"],[-33,"11"],[-26,"10"],[-19,"9"],[-10,"8"],[1,"7"],[15,"6"],[34,"5"],[61,"4"]]},"bar_ww_2h":{"weaponType":"TWO_HANDED","wsm":0,"table":[[-60,"22"],[-58,"21"],[-57,"20"],[-54,"19"],[-52,"18"],[-49,"17"],[-46,"16"],[-43,"15"],[-39,"14"],[-35,"13"],[-30,"12"],[-24,"11"],[-17,"10"],[-9,"9"],[1,"8"],[13,"7"],[29,"6"],[51,"5"]]},"bar_frenzy_1hs":{"weaponType":"ONE_HANDED_SWINGING","wsm":-30,"table":[[-60,"43"],[-59,"42"],[-58,"41"],[-57,"40"],[-56,"39"],[-55,"38"],[-53,"37"],[-52,"36"],[-51,"35"],[-50,"34"],[-48,"33"],[-46,"32"],[-44,"31"],[-42,"30"],[-41,"29"],[-39,"28"],[-36,"27"],[-34,"26"],[-31,"25"],[-28,"24"],[-25,"23"],[-22,"22"],[-18,"21"],[-14,"20"],[-10,"19"],[-5,"18"],[0,"17"],[7,"16"],[14,"15"],[22,"14"],[31,"13"],[42,"12"],[55,"11"],[71,"10"]]},"ama_throw_1ht":{"weaponType":"ONE_HANDED_THRUSTING","wsm":-10,"table":[[-60,"40"],[-59,"39"],[-58,"38"],[-57,"37"],[-56,"36"],[-55,"35"],[-53,"34"],[-52,"33"],[-51,"32"],[-50,"31"],[-48,"30"],[-46,"29"],[-44,"28"],[-42,"27"],[-40,"26"],[-38,"25"],[-35,"24"],[-33,"23"],[-30,"22"],[-26,"21"],[-23,"20"],[-19,"19"],[-15,"18"],[-10,"17"],[-5,"16"],[0,"15"],[8,"14"],[15,"13"],[24,"12"],[34,"11"],[46,"10"],[61,"9"]]},"ama_jab_1ht":{"weaponType":"ONE_HANDED_THRUSTING","wsm":-10,"table":[[-60,"46"],[-59,"45"],[-58,"44"],[-57,"42"],[-55,"41"],[-54,"40"],[-53,"39"],[-52,"38"],[-51,"37"],[-50,"36"],[-48,"35"],[-46,"34"],[-45,"33"],[-43,"32"],[-41,"31"],[-39,"30"],[-37,"29"],[-35,"28"],[-33,"27"],[-30,"26"],[-27,"25"],[-25,"24"],[-21,"23"],[-17,"22"],[-14,"21"],[-9,"20"],[-5,"19"],[0,"18"],[7,"17"],[13,"16"],[21,"15"],[29,"14"],[39,"13"],[50,"12"],[64,"11"]]},"ama_strafe_bow":{"weaponType":"BOW","wsm":-10,"table":[[-60,"16+8+8+8+8+27"],[-59,"15+8+8+8+8+27"],[-58,"15+8+8+8+8+26"],[-57,"14+7+7+7+7+25"],[-55,"14+7+7+7+7+24"],[-53,"13+7+7+7+7+23"],[-51,"13+7+7+7+7+22"],[-50,"12+6+6+6+6+21"],[-47,"12+6+6+6+6+20"],[-45,"11+6+6+6+6+20"],[-44,"11+6+6+6+6+19"],[-41,"11+6+6+6+6+18"],[-39,"10+5+5+5+5+18"],[-38,"10+5+5+5+5+17"],[-35,"10+5+5+5+5+16"],[-33,"9+5+5+5+5+16"],[-31,"9+5+5+5+5+15"],[-26,"9+5+5+5+5+14"],[-25,"8+4+4+4+4+14"],[-21,"8+4+4+4+4+13"],[-15,"8+4+4+4+4+12"],[-14,"7+4+4+4+4+12"],[-8,"7+4+4+4+4+11"],[0,"6+3+3+3+3+10"],[11,"6+3+3+3+3+9"],[21,"5+3+3+3+3+9"],[23,"5+3+3+3+3+8"],[38,"5+3+3+3+3+7"],[50,"4+2+2+2+2+7"],[58,"4+2+2+2+2+6"]]},"dru_fury_wolf_2hs":{"weaponType":"TWO_HANDED_SWORD","wsm":5,"table":[[-60,"28+25+(21)+44"],[-59,"27+24+(20)+43"],[-58,"27+24+(20)+42"],[-57,"26+23+(19)+41"],[-56,"25+23+(19)+40"],[-55,"25+22+(19)+39"],[-54,"24+22+(18)+38"],[-53,"24+21+(18)+38"],[-52,"23+21+(17)+37"],[-51,"22+20+(17)+36"],[-50,"22+20+(17)+35"],[-49,"22+19+(16)+34"],[-48,"21+19+(16)+34"],[-47,"21+19+(16)+33"],[-46,"20+18+(15)+32"],[-44,"20+18+(15)+31"],[-43,"19+18+(15)+31"],[-42,"19+17+(14)+30"],[-41,"19+17+(14)+29"],[-40,"18+17+(14)+29"],[-39,"18+16+(14)+29"],[-38,"18+16+(14)+28"],[-37,"17+16+(13)+28"],[-36,"17+16+(13)+27"],[-35,"17+15+(13)+27"],[-33,"16+15+(13)+26"],[-32,"16+15+(12)+26"],[-31,"16+15+(12)+25"],[-30,"16+14+(12)+25"],[-29,"15+14+(12)+25"],[-28,"15+14+(12)+24"],[-26,"15+14+(11)+24"],[-25,"15+14+(11)+23"],[-24,"14+13+(11)+23"],[-22,"14+13+(11)+22"],[-19,"13+12+(10)+21"],[-14,"13+12+(10)+20"],[-13,"12+12+(10)+20"],[-11,"12+11+(10)+19"],[-10,"12+11+(9)+19"],[-6,"12+11+(9)+18"],[-5,"11+11+(9)+18"],[-3,"11+10+(9)+18"],[-1,"11+10+(9)+17"],[2,"11+10+(8)+17"],[4,"10+10+(8)+17"],[6,"10+10+(8)+16"],[9,"10+9+(8)+16"],[12,"10+9+(8)+15"],[14,"9+9+(8)+15"],[16,"9+9+(7)+15"],[19,"9+9+(7)+14"],[22,"9+8+(7)+14"],[27,"8+8+(7)+14"],[28,"8+8+(7)+13"],[36,"8+8+(6)+13"],[38,"8+8+(6)+12"],[40,"8+7+(6)+12"],[42,"7+7+(6)+12"],[49,"7+7+(6)+11"],[62,"6+6+(5)+10"],[79,"6+6+(5)+9"],[89,"5+6+(5)+9"],[95,"5+(5)+9"],[98,"5+(5)+8"],[102,"5+5+(4)+8"],[123,"5+5+(4)+7"],[127,"4+5+(4)+7"],[143,"4+(4)+7"]]},"dru_fury_wolf_2h":{"weaponType":"TWO_HANDED","wsm":0,"table":[[-60,"22+20+(17)+36"],[-59,"22+20+(16)+35"],[-58,"21+19+(16)+34"],[-57,"21+19+(16)+33"],[-56,"20+18+(15)+32"],[-55,"20+18+(15)+31"],[-54,"19+18+(15)+31"],[-53,"19+17+(14)+30"],[-52,"19+17+(14)+29"],[-51,"18+16+(14)+29"],[-49,"17+16+(13)+28"],[-48,"17+16+(13)+27"],[-47,"17+15+(13)+27"],[-46,"16+15+(13)+26"],[-45,"16+15+(12)+26"],[-44,"16+14+(12)+25"],[-42,"15+14+(12)+24"],[-40,"15+14+(11)+24"],[-39,"14+13+(11)+23"],[-37,"14+13+(11)+22"],[-34,"13+12+(10)+21"],[-31,"13+12+(10)+20"],[-29,"12+12+(10)+20"],[-28,"12+11+(10)+19"],[-27,"12+11+(9)+19"],[-24,"12+11+(9)+18"],[-23,"11+11+(9)+18"],[-21,"11+10+(9)+18"],[-19,"11+10+(9)+17"],[-18,"11+10+(8)+17"],[-16,"10+10+(8)+17"],[-15,"10+10+(8)+16"],[-12,"10+9+(8)+16"],[-10,"10+9+(8)+15"],[-8,"9+9+(8)+15"],[-6,"9+9+(7)+15"],[-4,"9+9+(7)+14"],[-1,"9+8+(7)+14"],[3,"8+8+(7)+14"],[4,"8+8+(7)+13"],[10,"8+8+(6)+13"],[11,"8+8+(6)+12"],[13,"8+7+(6)+12"],[15,"7+7+(6)+12"],[21,"7+7+(6)+11"],[31,"6+6+(5)+10"],[45,"6+6+(5)+9"],[53,"5+6+(5)+9"],[58,"5+(5)+9"],[61,"5+(5)+8"],[64,"5+5+(4)+8"],[81,"5+5+(4)+7"],[84,"4+5+(4)+7"],[97,"4+(4)+7"],[106,"4+(4)+6"],[119,"4+4+(3)+6"],[129,"3+4+(3)+6"],[141,"3+4+(3)+5"]]},"sin_trap_claw":{"weaponType":"CLAW","wsm":-30,"table":[[-60,"40"],[-59,"39"],[-58,"38"],[-57,"37"],[-56,"36"],[-55,"35"],[-53,"34"],[-52,"33"],[-50,"31"],[-47,"30"],[-46,"29"],[-44,"28"],[-42,"27"],[-40,"26"],[-38,"25"],[-35,"24"],[-32,"23"],[-29,"22"],[-26,"21"],[-23,"20"],[-19,"19"],[-15,"18"],[-10,"17"],[-5,"16"],[0,"15"],[8,"14"],[15,"13"],[24,"12"],[34,"11"],[47,"10"],[61,"9"]]},"sin_trap_1hs":{"weaponType":"ONE_HANDED_SWINGING","wsm":-30,"table":[[-60,"40"],[-59,"39"],[-58,"38"],[-57,"37"],[-56,"36"],[-55,"35"],[-53,"34"],[-52,"33"],[-50,"31"],[-47,"30"],[-46,"29"],[-44,"28"],[-42,"27"],[-40,"26"],[-38,"25"],[-35,"24"],[-32,"23"],[-29,"22"],[-26,"21"],[-23,"20"],[-19,"19"],[-15,"18"],[-10,"17"],[-5,"16"],[0,"15"],[8,"14"],[15,"13"],[24,"12"],[34,"11"],[47,"10"],[61,"9"]]}}};
+
+/* ---------------- 프레임 데이터 ---------------- */
+const CLASSES = [
+  {id:'ama', name:'아마존 (Amazon)', fcr:[
+      {id:'all', name:'모든 주문', t:[[0,19],[7,18],[14,17],[22,16],[32,15],[48,14],[68,13],[99,12],[152,11]]}],
+   fhr:[{id:'all', name:'모든 무기', t:[[0,11],[6,10],[13,9],[20,8],[32,7],[52,6],[86,5],[174,4],[600,3]]}],
+   fbr:[{id:'1h', name:'한손 휘두르는 무기 (검·도끼·메이스)', t:[[0,17],[4,16],[6,15],[11,14],[15,13],[23,12],[29,11],[40,10],[56,9],[80,8],[120,7],[200,6],[480,5]]},
+        {id:'other', name:'그 밖의 무기 (투창 등)', t:[[0,5],[13,4],[32,3],[86,2],[600,1]]}]},
+
+  {id:'ass', name:'암살자 (Assassin)', fcr:[
+      {id:'all', name:'모든 주문 (덫 제외)', t:[[0,16],[8,15],[16,14],[27,13],[42,12],[65,11],[102,10],[174,9]]}],
+   fhr:[{id:'all', name:'모든 무기', t:[[0,9],[7,8],[15,7],[27,6],[48,5],[86,4],[200,3]]}],
+   fbr:[{id:'all', name:'방패·무기 막기', t:[[0,5],[13,4],[32,3],[86,2],[600,1]]}]},
+
+  {id:'bar', name:'야만용사 (Barbarian)', fcr:[
+      {id:'all', name:'모든 주문', t:[[0,13],[9,12],[20,11],[37,10],[63,9],[105,8],[200,7]]}],
+   fhr:[{id:'all', name:'모든 무기', t:[[0,9],[7,8],[15,7],[27,6],[48,5],[86,4],[200,3]]}],
+   fbr:[{id:'all', name:'방패 막기', t:[[0,7],[9,6],[20,5],[42,4],[86,3],[280,2]]}]},
+
+  {id:'dru', name:'드루이드 (Druid)', fcr:[
+      {id:'human', name:'인간 형태', t:[[0,18],[4,17],[10,16],[19,15],[30,14],[46,13],[68,12],[99,11],[163,10]]},
+      {id:'bear', name:'곰인간 형태', t:[[0,16],[7,15],[15,14],[26,13],[40,12],[63,11],[99,10],[163,9]]},
+      {id:'wolf', name:'늑대인간 형태', t:[[0,16],[6,15],[14,14],[26,13],[40,12],[60,11],[95,10],[157,9]]}],
+   fhr:[{id:'human1h', name:'인간 · 한손 무기', t:[[0,14],[3,13],[7,12],[13,11],[19,10],[29,9],[42,8],[63,7],[99,6],[174,5],[456,4]]},
+        {id:'human', name:'인간 · 그 밖의 무기', t:[[0,12],[5,11],[10,10],[16,9],[26,8],[39,7],[56,6],[86,5],[152,4],[377,3]]},
+        {id:'bear', name:'곰인간 형태', t:[[0,12],[5,11],[10,10],[16,9],[24,8],[37,7],[54,6],[86,5],[152,4],[360,3]]},
+        {id:'wolf', name:'늑대인간 형태', t:[[0,9],[9,8],[20,7],[42,6],[86,5],[280,4]]}],
+   fbr:[{id:'human', name:'인간 형태', t:[[0,11],[6,10],[13,9],[20,8],[32,7],[52,6],[86,5],[174,4],[600,3]]},
+        {id:'bear', name:'곰인간 형태', t:[[0,12],[5,11],[10,10],[16,9],[27,8],[40,7],[65,6],[109,5],[223,4]]},
+        {id:'wolf', name:'늑대인간 형태', t:[[0,9],[7,8],[15,7],[27,6],[48,5],[86,4],[200,3]]}]},
+
+  {id:'nec', name:'강령술사 (Necromancer)', fcr:[
+      {id:'human', name:'인간 형태', t:[[0,15],[9,14],[18,13],[30,12],[48,11],[75,10],[125,9]]},
+      {id:'vamp', name:'흡혈귀 형태 (트래그울)', t:[[0,23],[6,22],[11,21],[18,20],[24,19],[35,18],[48,17],[65,16],[86,15],[120,14],[180,13]]}],
+   fhr:[{id:'human', name:'인간 형태', t:[[0,12],[5,11],[10,10],[16,9],[26,8],[39,7],[56,6],[86,5],[152,4],[377,3]]},
+        {id:'vamp', name:'흡혈귀 형태', t:[[0,14],[2,13],[6,12],[10,11],[16,10],[24,9],[34,8],[48,7],[72,6],[117,5]]}],
+   fbr:[{id:'all', name:'방패 막기', t:[[0,11],[6,10],[13,9],[20,8],[32,7],[52,6],[86,5],[174,4],[600,3]]}]},
+
+  {id:'pal', name:'성기사 (Paladin)', fcr:[
+      {id:'all', name:'모든 주문', t:[[0,15],[9,14],[18,13],[30,12],[48,11],[75,10],[125,9]]}],
+   fhr:[{id:'spear', name:'창 · 스태프', t:[[0,13],[3,12],[7,11],[13,10],[20,9],[32,8],[48,7],[75,6],[129,5],[280,4]]},
+        {id:'other', name:'그 밖의 무기', t:[[0,9],[7,8],[15,7],[27,6],[48,5],[86,4],[200,3]]}],
+   fbr:[{id:'normal', name:'일반 (신성한 방패 없음)', t:[[0,5],[13,4],[32,3],[86,2],[600,1]]},
+        {id:'hs', name:'신성한 방패 사용', t:[[0,2],[86,1]]}]},
+
+  {id:'sor', name:'원소술사 (Sorceress)', fcr:[
+      {id:'other', name:'일반 주문 (순간이동·눈보라·화염구 등)', t:[[0,13],[9,12],[20,11],[37,10],[63,9],[105,8],[200,7]]},
+      {id:'light', name:'번개 · 연쇄 번개', t:[[0,19],[7,18],[15,17],[23,16],[35,15],[52,14],[78,13],[117,12],[194,11]]}],
+   fhr:[{id:'all', name:'모든 무기', t:[[0,15],[5,14],[9,13],[14,12],[20,11],[30,10],[42,9],[60,8],[86,7],[142,6],[280,5]]}],
+   fbr:[{id:'all', name:'방패 막기', t:[[0,9],[7,8],[15,7],[27,6],[48,5],[86,4],[200,3]]}]},
+
+  {id:'war', name:'악마술사 (Warlock · 3.x)', fcr:[
+      {id:'all', name:'모든 주문', t:[[0,15],[9,14],[18,13],[30,12],[48,11],[75,10],[125,9]]}],
+   fhr:[{id:'all', name:'모든 무기', t:[[0,12],[5,11],[10,10],[16,9],[26,8],[39,7],[56,6],[86,5],[152,4],[377,3]]}],
+   fbr:[{id:'all', name:'방패 막기', t:[[0,11],[6,10],[13,9],[20,8],[32,7],[52,6],[86,5]]}]}
+];
+
+const KIND_LABEL = {fcr:'시전 속도', fhr:'타격 회복', fbr:'막기 속도'};
+const KIND_UNIT = {fcr:'회', fhr:'회', fbr:'회'};
+
+/* ---------------- 무기 목록 (한국어 표기 + WSM) ---------------- */
+const WEAPONS = {
+  ONE_HANDED_SWINGING: [
+    ['페이즈 블레이드','Phase Blade',-30],['컷러스','Cutlass',-30],
+    ['아타간','Ataghan',-20],['스커미타르','Scimitar',-20],
+    ['크립틱 소드','Cryptic Sword',-10],['룬 소드','Rune Sword',-10],
+    ['롱 소드','Long Sword',-10],['스콜지','Scourge',-10],['카두세우스','Caduceus',-10],
+    ['워 스파이크','War Spike',-10],['플레일','Flail',-10],['크로우빌','Crowbill',-10],
+    ['버서커 액스','Berserker Axe',0],['미시컬 소드','Mythical Sword',0],['컨퀘스트 소드','Conquest Sword',0],
+    ['크리스탈 소드','Crystal Sword',0],['디멘셔널 블레이드','Dimensional Blade',0],['워 소드','War Sword',0],
+    ['톰아호크','Tomahawk',0],['마이티 셉터','Mighty Scepter',0],['나가','Naga',0],
+    ['에틴 액스','Ettin Axe',10],['스몰 크레센트','Small Crescent',10],['하이드라 엣지','Hydra Edge',10],
+    ['워 해머','War Hammer',20],['레전더리 맬릿','Legendary Mallet',20],['팔키온','Falchion',20]
+  ],
+  TWO_HANDED_SWORD: [
+    ['레전드 소드','Legend Sword',-15],['챔피언 소드','Champion Sword',-10],['플람베르주','Flamberge',-10],
+    ['츠바이핸더','Zweihander',-10],['하이랜드 블레이드','Highland Blade',-5],
+    ['발록 블레이드','Balrog Blade',0],['자이언트 소드','Giant Sword',0],['투스크 소드','Tusk Sword',0],
+    ['콜로서스 블레이드','Colossus Blade',5],
+    ['베스타드 소드','Bastard Sword',10],['클레이모어','Claymore',10],['콜로서스 소드','Colossus Sword',10],
+    ['그레이트 소드','Great Sword',10],['고딕 소드','Gothic Sword',10],['이그제큐셔너 소드','Executioner Sword',10]
+  ],
+  TWO_HANDED: [
+    ['페럴 액스','Feral Axe',-15],
+    ['자이언트 스레셔','Giant Thresher',-10],['스레셔','Thresher',-10],['그림 사이드','Grim Scythe',-10],
+    ['챔피언 액스','Champion Axe',-10],['고딕 액스','Gothic Axe',-10],['워 사이드','War Scythe',-10],
+    ['그레이트 폴액스','Great Poleaxe',0],['베크 드 코빈','Bec-de-Corbin',0],['할버드','Halberd',0],
+    ['오우거 액스','Ogre Axe',0],['실버 엣지 액스','Silver-edged Axe',0],
+    ['크립틱 액스','Cryptic Axe',10],['콜로서스 볼지','Colossus Voulge',10],['데카피테이터','Decapitator',10],
+    ['글로리어스 액스','Glorious Axe',10],['파르티잔','Partizan',10],['폴액스','Poleaxe',10],
+    ['썬더 몰','Thunder Maul',20],['마텔 드 페르','Martel de Fer',20]
+  ],
+  BOW: [
+    ['메이트리어컬 보우','Matriarchal Bow',-10],['그레이트 보우','Great Bow',-10],['블레이드 보우','Blade Bow',-10],
+    ['워드 보우','Ward Bow',0],['다이아몬드 보우','Diamond Bow',0],['셰도우 보우','Shadow Bow',0],
+    ['그랜드 메이트런 보우','Grand Matron Bow',10],['하이드라 보우','Hydra Bow',10],['크루세이더 보우','Crusader Bow',10],
+    ['고딕 보우','Gothic Bow',10],['리플렉스 보우','Reflex Bow',10]
+  ],
+  ONE_HANDED_THRUSTING: [
+    ['세레모니얼 자벨린','Ceremonial Javelin',-10],['메이트리어컬 자벨린','Matriarchal Javelin',-10],
+    ['윙드 하푼','Winged Harpoon',-10],['하이페리온 자벨린','Hyperion Javelin',-10],
+    ['배틀 다트','Battle Dart',0],['스틸지안 필럼','Stygian Pilum',0],
+    ['발록 스피어','Balrog Spear',10],['심빌란','Simbilan',10],
+    ['고스트 글레이브','Ghost Glaive',20],['글레이브','Glaive',20]
+  ],
+  CLAW: [
+    ['루닉 탤런','Runic Talons',-30],['그레이터 탤런','Greater Talons',-30],
+    ['페럴 클로','Feral Claws',-20],['블레이드 탤런','Blade Talons',-20],
+    ['배틀 세스투스','Battle Cestus',-10],['카타르','Katar',-10],['핸드 사이드','Hand Scythe',-10],
+    ['수와야','Suwayyah',0],['시저스 수와야','Scissors Suwayyah',0],['퀘브','Quhab',0]
+  ]
+};
+
+const PRESET_META = {
+  pal_zeal_1hs:   {name:'질딘 · 질 (성기사)', wt:'ONE_HANDED_SWINGING', weapons:'ONE_HANDED_SWINGING', tip:'페이즈 블레이드(-30) 기준. 파나티시즘을 직접 쓰면 그 수치만큼 장비 공속이 줄어듭니다.'},
+  pal_smite_1hs:  {name:'스마이트딘 · 스마이트 (성기사)', wt:'ONE_HANDED_SWINGING', weapons:'ONE_HANDED_SWINGING', tip:'스마이트는 무기 피해와 무관하게 프레임만 봅니다. 6프레임이 실질 상한입니다.'},
+  bar_ww_1hs:     {name:'휠윈드 · 한손 무기 (야만용사)', wt:'ONE_HANDED_SWINGING', weapons:'ONE_HANDED_SWINGING', tip:'쌍수로 들면 두 무기 WSM의 평균이 적용됩니다. 같은 무기 두 자루면 아래 WSM을 그대로 쓰면 됩니다.'},
+  bar_ww_2hs:     {name:'휠윈드 · 2손 검 (야만용사)', wt:'TWO_HANDED_SWORD', weapons:'TWO_HANDED_SWORD', tip:'2손 검은 콜로서스 블레이드(WSM +5)가 기준입니다. 4프레임이 실질 상한입니다.'},
+  bar_ww_2h:      {name:'휠윈드 · 폴암/2손 도끼 (야만용사)', wt:'TWO_HANDED', weapons:'TWO_HANDED', tip:'자이언트 스레셔·그레이트 폴액스 같은 폴암 계열 기준입니다.'},
+  bar_frenzy_1hs: {name:'프렌지 (야만용사 · 쌍수)', wt:'ONE_HANDED_SWINGING', weapons:'ONE_HANDED_SWINGING', tip:'두 자루를 같은 무기로 들었을 때의 표입니다. 프렌지 스킬 레벨의 공속 보정을 함께 넣으세요.'},
+  ama_throw_1ht:  {name:'자벨마 · 투척 (라이트닝 퓨리 등)', wt:'ONE_HANDED_THRUSTING', weapons:'ONE_HANDED_THRUSTING', tip:'티탄의 복수·썬더스트로크 같은 자벨린 계열입니다. 던지는 동작 기준입니다.'},
+  ama_jab_1ht:    {name:'자벨마 · 잽 (근접)', wt:'ONE_HANDED_THRUSTING', weapons:'ONE_HANDED_THRUSTING', tip:'잽은 연속 타격이라 시퀀스 보정(-30 EIAS)이 들어갑니다.'},
+  ama_strafe_bow: {name:'활아마 · 스트레이프', wt:'BOW', weapons:'BOW', tip:'스트레이프는 첫 타와 이후 타의 프레임이 다르게 표시됩니다. 메이트리어컬 보우(-10) 기준.'},
+  dru_fury_wolf_2hs: {name:'늑드루 · 분노 (2손 검)', wt:'TWO_HANDED_SWORD', weapons:'TWO_HANDED_SWORD', tip:'늑대인간 변신 상태의 분노는 5연타입니다. 늑대인간 스킬 레벨을 꼭 넣으세요.'},
+  dru_fury_wolf_2h:  {name:'늑드루 · 분노 (폴암)', wt:'TWO_HANDED', weapons:'TWO_HANDED', tip:'폴암 계열 기준입니다. 변신 상태에서는 EIAS 상한이 +150까지 올라갑니다.'},
+  sin_trap:       {name:'트랩씬 · 덫 설치', wt:null, weapons:'CLAW', tip:'덫 설치 속도는 패캐가 아니라 공속 계열입니다. 무기 WSM만 반영되므로 루닉 탤런(-30)이 가장 유리합니다.'}
+};
+IAS.presets.sin_trap = IAS.presets.sin_trap_claw;
+delete IAS.presets.sin_trap_claw;
+delete IAS.presets.sin_trap_1hs;
+
+const SKILL_SIAS = {
+  fana: lv => lv <= 0 ? 0 : 10 + Math.trunc((40-10) * Math.trunc(110*lv/(lv+6)) / 100),
+  bos:  lv => lv <= 0 ? 0 : 15 + Math.trunc((60-15) * Math.trunc(110*lv/(lv+6)) / 100),
+  wolf: lv => lv <= 0 ? 0 : 10 + Math.trunc((80-10) * Math.trunc(110*lv/(lv+6)) / 100),
+  frenzy: lv => lv <= 0 ? 0 : 0 + Math.trunc((50-0) * Math.trunc(110*lv/(lv+6)) / 100)
+};
+const SEQ_PENALTY = {bar_frenzy_1hs: 30, ama_jab_1ht: 30};
+
+/* EIAS → 장비 공속 역산 */
+function iasFromEias(eias){
+  if (eias <= 0) return 0;
+  if (eias >= 120) return 9999;
+  return Math.ceil(120 * eias / (120 - eias));
+}
+function eiasFromIas(ias){
+  return Math.floor(120 * ias / (120 + ias));
+}
+
+/* ---------------- 공통 렌더 ---------------- */
+function $(id){ return document.getElementById(id); }
+function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+
+/* ---------------- 탭 ---------------- */
+document.querySelectorAll('nav.tabs button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected', b===btn ? 'true':'false'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id==='panel-'+btn.dataset.tab));
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+/* ================= 프레임 ================= */
+function initFrame(){
+  const cs=$('fClass');
+  CLASSES.forEach((c,i)=>{ const o=el('option'); o.value=i; o.textContent=c.name; cs.appendChild(o); });
+  cs.addEventListener('change', ()=>{ fillProfiles(); renderFrame(); });
+  $('fKind').addEventListener('change', ()=>{ fillProfiles(); renderFrame(); });
+  $('fProfile').addEventListener('change', renderFrame);
+  $('fValue').addEventListener('input', renderFrame);
+  fillProfiles(); renderFrame();
+}
+function currentClass(){ return CLASSES[+$('fClass').value]; }
+function currentProfile(){
+  const c=currentClass(), k=$('fKind').value, list=c[k]||[];
+  const i=Math.min(+$('fProfile').value||0, list.length-1);
+  return list[i] || {name:'—', t:[[0,0]]};
+}
+function fillProfiles(){
+  const c=currentClass(), k=$('fKind').value, sel=$('fProfile');
+  sel.innerHTML='';
+  (c[k]||[]).forEach((p,i)=>{ const o=el('option'); o.value=i; o.textContent=p.name; sel.appendChild(o); });
+}
+function renderFrame(){
+  const c=currentClass(), k=$('fKind').value, prof=currentProfile();
+  const table=prof.t, val=Math.max(0, +$('fValue').value||0);
+  let curIdx=-1;
+  for(let i=0;i<table.length;i++){ if(val>=table[i][0]) curIdx=i; else break; }
+  const cur = curIdx>=0 ? table[curIdx] : null;
+  const next = curIdx+1 < table.length ? table[curIdx+1] : null;
+
+  const res=$('fResult'); res.innerHTML='';
+  const add=(k2,v2,n2,cls)=>{ res.appendChild(el('div','stat '+(cls||''),
+      `<div class="k">${k2}</div><div class="v ${String(v2).length>6?'small':''}">${v2}</div><div class="n">${n2||''}</div>`)); };
+
+  if(!cur){ add('현재 프레임','—','0% 이상 필요'); }
+  else {
+    add('현재 '+KIND_LABEL[k]+' 프레임', cur[1]+'프레임', (25/cur[1]).toFixed(2)+'회/초','hl');
+    add('다음 구간까지', next ? '+'+(next[0]-val)+'%' : '최종 구간', next ? (next[1]+'프레임까지') : '더 올려도 변화 없음');
+    add('지금 수치', val+'%', '입력값');
+  }
+
+  const wrap=$('fTable'); wrap.innerHTML='';
+  const t=el('table');
+  let html='<thead><tr><th>프레임</th><th>필요 '+KIND_LABEL[k]+'</th><th>초당</th></tr></thead><tbody>';
+  table.forEach((row,i)=>{
+    const cls = i===curIdx ? 'cur' : (i===curIdx+1 ? 'next' : '');
+    html+=`<tr class="${cls}"><td>${row[1]}프레임</td><td>${row[0]}%</td><td>${(25/row[1]).toFixed(2)}회</td></tr>`;
+  });
+  html+='</tbody>';
+  t.innerHTML=html; wrap.appendChild(t);
+
+  $('fHint').innerHTML = `구간을 넘지 못한 수치는 프레임을 바꾸지 않습니다. 입력값 <b>${val}%</b> 기준으로 `
+    + (cur ? `<b>${cur[1]}프레임</b>이고, ${next ? `<b>${next[0]}%</b>를 넘기면 <b>${next[1]}프레임</b>이 됩니다.` : '이미 최종 구간입니다.'}` : '아직 첫 구간에도 못 미칩니다.');
+
+  const notes={
+    fcr:'FCR은 1% 단위로 오르지만 실제 애니메이션은 브레이크포인트를 넘을 때만 빨라집니다. 일부 기술은 재사용 대기시간이 있어 프레임 감소 효과가 줄어듭니다.',
+    fhr:'FHR은 최대 생명력의 1/12 이상 피해를 받아 경직될 때 적용됩니다. 경직이 반복되면(스턴락) 다른 행동을 못 하므로 근접·PvP에서 중요합니다.',
+    fbr:'FBR은 방패로 막은 뒤 다음 행동까지의 시간입니다. 성기사의 신성한 방패는 완전히 다른 표(0%에서 2프레임)를 사용합니다.'
+  };
+  $('fNote').textContent = notes[k];
+}
+
+/* ================= 공격속도 ================= */
+function initIas(){
+  const sel=$('iPreset');
+  Object.keys(IAS.presets).forEach(key=>{
+    const o=el('option'); o.value=key;
+    o.textContent=(PRESET_META[key] && PRESET_META[key].name) || key;
+    sel.appendChild(o);
+  });
+  sel.addEventListener('change', ()=>{ fillWeapons(); renderIas(); });
+  $('iWeapon').addEventListener('change', ()=>{
+    const w=currentWeapon(); if(w) $('iWsm').value=w[2]; renderIas();
+  });
+  ['iWsm','iIas','iFana','iBos','iWolf','iFrenzy'].forEach(id=>$(id).addEventListener('input', renderIas));
+  fillWeapons(); renderIas();
+}
+function currentWeaponList(){
+  const key=$('iPreset').value, meta=PRESET_META[key];
+  return WEAPONS[meta.weapons] || WEAPONS.ONE_HANDED_SWINGING;
+}
+function fillWeapons(){
+  const list=currentWeaponList(), sel=$('iWeapon');
+  sel.innerHTML='';
+  list.forEach((w,i)=>{ const o=el('option'); o.value=i; o.textContent=`${w[0]} (${w[1]}) · WSM ${w[2]>0?'+':''}${w[2]}`; sel.appendChild(o); });
+  const w=list[0]; if(w) $('iWsm').value=w[2];
+  const key=$('iPreset').value, meta=PRESET_META[key];
+  $('iNote').textContent = (meta && meta.tip) || '';
+  // 스킬 입력 기본값
+  $('iWolf').value = (key.indexOf('dru_')===0) ? 20 : 0;
+  $('iFrenzy').value = (key.indexOf('bar_frenzy')===0) ? 20 : 0;
+}
+function currentWeapon(){ return currentWeaponList()[+$('iWeapon').value]; }
+
+function renderIas(){
+  const key=$('iPreset').value;
+  const preset=IAS.presets[key];
+  if(!preset){ return; }
+  const table=preset.table;
+  const wsm=+$('iWsm').value||0;
+  const ias=Math.max(0,+$('iIas').value||0);
+  const sFana=SKILL_SIAS.fana(+$('iFana').value||0);
+  const sBos =SKILL_SIAS.bos(+$('iBos').value||0);
+  const sWolf=SKILL_SIAS.wolf(+$('iWolf').value||0);
+  const sFren=SKILL_SIAS.frenzy(+$('iFrenzy').value||0);
+  const seqPen = SEQ_PENALTY[key]||0;
+  const sias = sFana + sBos + sWolf + sFren - seqPen;
+  const ieias = eiasFromIas(ias);
+  const eias = ieias + sias - wsm;
+
+  let curIdx=-1;
+  for(let i=0;i<table.length;i++){ if(eias>=table[i][0]) curIdx=i; else break; }
+  const cur = curIdx>=0 ? table[curIdx] : null;
+  const next = curIdx+1 < table.length ? table[curIdx+1] : null;
+
+  const totalFrames = s => s.split(/[^0-9]+/).filter(Boolean).reduce((a,b)=>a+ +b,0);
+
+  const res=$('iResult'); res.innerHTML='';
+  const add=(k2,v2,n2,cls)=>res.appendChild(el('div','stat '+(cls||''),
+      `<div class="k">${k2}</div><div class="v ${String(v2).length>5?'small':''}">${v2}</div><div class="n">${n2||''}</div>`));
+
+  if(cur){
+    const tf=totalFrames(cur[1]);
+    add('현재 타격 프레임', cur[1], tf!==+cur[1] ? `합계 ${tf}프레임 · 초당 ${(25/tf).toFixed(2)}회` : `${(25/tf).toFixed(2)}회/초`, 'hl');
+    if(next){
+      const needEias=next[0];
+      const needIas=iasFromEias(needEias - sias + wsm);
+      const gap=Math.max(0, needIas - ias);
+      add('다음 구간까지', gap>0 ? '+'+gap+'%' : '이미 충족', next[1]+'프레임까지');
+    } else {
+      add('다음 구간', '최종', '더 올려도 변화 없음');
+    }
+    add('EIAS', eias, `IEIAS ${ieias} · 스킬 ${sias>0?'+':''}${sias} · WSM ${wsm>0?'+':''}${wsm}`);
+  } else {
+    add('계산 불가','—','EIAS가 표 범위를 벗어났습니다');
+  }
+
+  const wrap=$('iTable'); wrap.innerHTML='';
+  const t=el('table');
+  let html='<thead><tr><th>타격 프레임</th><th>필요 장비 공속</th><th>EIAS</th><th>초당</th></tr></thead><tbody>';
+  table.forEach((row,i)=>{
+    const needIas=iasFromEias(row[0] - sias + wsm);
+    const reached = ias >= needIas;
+    const cls = i===curIdx ? 'cur' : (i===curIdx+1 ? 'next' : (reached?'':'dim'));
+    const disp = needIas>200 ? '-' : needIas+'%';
+    const tf=totalFrames(row[1]);
+    html+=`<tr class="${cls}"><td>${row[1]}</td><td>${disp}</td><td>${row[0]}</td><td>${(25/tf).toFixed(2)}회</td></tr>`;
+  });
+  html+='</tbody>';
+  t.innerHTML=html; wrap.appendChild(t);
+
+  $('iHint').innerHTML = `무기 WSM <b>${wsm>0?'+':''}${wsm}</b>, 장비 공속 <b>${ias}%</b>, 스킬 보정 <b>${sias>0?'+':''}${sias}</b> → EIAS <b>${eias}</b>. `
+    + (cur ? `지금은 <b>${cur[1]}</b>이고 ${next?`다음 구간은 EIAS ${next[0]}(${next[1]})입니다.`:'이미 최종 구간입니다.'}` : '');
+}
+
+/* ================= 룬 ================= */
+const RUNES = ['엘','엘드','티르','네프','에드','아이드','탈','랄','오르트','주울','앰','솔','샤엘','돌','헬','이오','룸','코','팔','렘','풀','우움','말','이스트','굴','벡스','오움','로','수르','베르','자','참','조드'];
+const RUNE_EN = ['El','Eld','Tir','Nef','Eth','Ith','Tal','Ral','Ort','Thul','Amn','Sol','Shael','Dol','Hel','Io','Lum','Ko','Fal','Lem','Pul','Um','Mal','Ist','Gul','Vex','Ohm','Lo','Sur','Ber','Jah','Cham','Zod'];
+const GEM_TYPES=['토파즈','자수정','사파이어','루비','에메랄드','다이아몬드'];
+const GEM_Q=['최하급','하급','일반','상급','최상급'];
+
+function recipeFor(n){ // n: source rune number (1-based) → next rune
+  if(n>=33) return null;
+  const gem = n<10 ? null : GEM_Q[Math.min(4, Math.floor((n-10)/6))] + ' ' + GEM_TYPES[(n-10)%6];
+  const count = n<=20 ? 3 : 2;
+  return {count, gem};
+}
+
+function initRune(){
+  const grid=$('runeGrid');
+  RUNES.forEach((r,i)=>{
+    const n=i+1;
+    const box=el('div','rune');
+    box.innerHTML=`<div class="rn"><b>${r}</b><i>#${n}</i></div>`;
+    const inp=document.createElement('input');
+    inp.type='number'; inp.min='0'; inp.max='99'; inp.value='0'; inp.id='rune_'+n;
+    inp.addEventListener('input',()=>{ box.classList.toggle('has', +inp.value>0); renderRune(); });
+    box.appendChild(inp);
+    grid.appendChild(box);
+  });
+  const sel=$('runeTarget');
+  for(let n=2;n<=33;n++){ const o=el('option'); o.value=n; o.textContent=`#${n} ${RUNES[n-1]} (${RUNE_EN[n-1]})`; sel.appendChild(o); }
+  sel.value=33;
+  sel.addEventListener('change', renderRune);
+  $('gemOk').addEventListener('change', renderRune);
+  renderRune();
+}
+function ownedRunes(){
+  const arr=new Array(34).fill(0);
+  for(let n=1;n<=33;n++){ arr[n]=Math.max(0, +$('rune_'+n).value||0); }
+  return arr;
+}
+function renderRune(){
+  const owned=ownedRunes();
+  const target=+$('runeTarget').value;
+
+  // 조합 경로
+  let chainHtml='';
+  let need=[];
+  let totalEl=0;
+  if(target>=2){
+    let counts={[target]:1};
+    // 아래로 내려가며 필요한 개수 계산
+    for(let n=target;n>=2;n--){
+      const rec=recipeFor(n-1);
+      const c=counts[n]||0;
+      if(c>0){
+        counts[n-1]=(counts[n-1]||0)+c*rec.count;
+        if(rec.gem){ need.push({rune:n-1, gem:rec.gem, qty:c}); }
+      }
+    }
+    const steps=[];
+    for(let n=target-1;n>=1;n--){
+      if(counts[n]>0 && recipeFor(n)){
+        const rec=recipeFor(n);
+        steps.push(`<b>${RUNES[n-1]} ×${counts[n]}</b>${rec.gem?`<span class="gemtag">${rec.gem} ×${counts[n]}</span>`:''} → ${RUNES[n]} ×${(counts[n]/rec.count).toFixed(0)}`);
+      }
+    }
+    chainHtml = steps.join('<br>');
+    totalEl = counts[1]||0;
+  }
+  $('runeChain').innerHTML = target>=2 ? chainHtml : '목표 룬을 선택하세요.';
+
+  const res=$('runeResult'); res.innerHTML='';
+  const add=(k2,v2,n2,cls)=>res.appendChild(el('div','stat '+(cls||''),
+      `<div class="k">${k2}</div><div class="v ${String(v2).length>6?'small':''}">${v2}</div><div class="n">${n2||''}</div>`));
+
+  // 조합 시뮬레이션 (보석 가정 여부 반영)
+  const gemOk=$('gemOk').checked;
+  const pool=owned.slice();
+  const crafted={};
+  for(let n=1;n<33;n++){
+    const rec=recipeFor(n);
+    if(rec.gem && !gemOk) continue;
+    while(pool[n]>=rec.count){
+      pool[n]-=rec.count; pool[n+1]+=1;
+      crafted[n+1]=(crafted[n+1]||0)+1;
+    }
+  }
+  let highest=0;
+  for(let n=33;n>=1;n--){ if((owned[n]||0)>0){ highest=n; break; } }
+  let highestCraftable=0;
+  for(let n=33;n>=1;n--){ if((pool[n]||0)>0){ highestCraftable=n; break; } }
+
+  add('보유 최고 룬', highest?('#'+highest+' '+RUNES[highest-1]):'없음', highest?RUNE_EN[highest-1]:'—');
+  add('조합 후 최고 룬', highestCraftable?('#'+highestCraftable+' '+RUNES[highestCraftable-1]):'없음', highestCraftable?RUNE_EN[highestCraftable-1]:'—', 'hl');
+  add('엘 환산', fmt(totalEl||0)+'개', target>=2?`${RUNES[target-1]} 1개 기준`:'—');
+
+  renderRunewords(pool, owned);
+}
+
+const RUNEWORDS=[
+  ['영혼','Spirit',['탈','주울','오르트','앰'],4,'검·방패',25],
+  ['통찰','Insight',['랄','티르','탈','솔'],4,'스태프·폴암',27],
+  ['수수께끼','Enigma',['자','아이드','베르'],3,'갑옷',65],
+  ['무한','Infinity',['베르','말','베르','이스트'],4,'폴암',63],
+  ['콜투암스','Call to Arms',['앰','랄','말','이스트','오움'],5,'무기',57],
+  ['오심','Heart of the Oak',['코','벡스','풀','주울'],4,'스태프·철퇴',55],
+  ['인내','Fortitude',['엘','솔','돌','로'],4,'무기·갑옷',59],
+  ['고뇌','Grief',['에드','티르','로','말','오움'],5,'검·도끼',59],
+  ['전승','Treachery',['샤엘','주울','렘'],3,'갑옷',43],
+  ['잠행','Stealth',['탈','에드'],2,'갑옷',17],
+  ['잎새','Leaf',['티르','랄'],2,'스태프',19],
+  ['고대인의 서약',"Ancients' Pledge",['랄','오르트','탈'],3,'방패',21],
+  ['연기','Smoke',['네프','룸'],2,'갑옷',37],
+  ['예지','Lore',['오르트','솔'],2,'투구',27],
+  ['운율','Rhyme',['샤엘','에드'],2,'방패',29],
+  ['돌','Stone',['샤엘','우움','풀','룸'],4,'갑옷',47],
+  ['서약','Oath',['샤엘','풀','말','룸'],4,'검·도끼·철퇴',51],
+  ['초승달','Crescent Moon',['샤엘','우움','티르'],3,'검·도끼·폴암',47],
+  ['강압','Duress',['샤엘','우움','주울'],3,'갑옷',45],
+  ['성역','Sanctuary',['코','코','말'],3,'방패',49],
+  ['야수','Beast',['베르','티르','우움','말','룸'],5,'도끼·철퇴·망치',63],
+  ['추방','Exile',['벡스','오움','이스트','돌'],4,'성기사 방패',57],
+  ['신념','Faith',['오움','자','렘','엘드'],4,'활·크로스보우',65],
+  ['빙하','Ice',['앰','샤엘','자','로'],4,'활',65],
+  ['자존심','Pride',['참','이스트','로','수르'],4,'폴암',67],
+  ['파멸','Doom',['헬','오움','우움','로','참'],5,'도끼·철퇴·망치',67],
+  ['용','Dragon',['수르','로','솔'],3,'갑옷·방패',61],
+  ['꿈','Dream',['이오','자','풀'],3,'투구·방패',65],
+  ['순종','Obedience',['헬','코','주울','에드','팔'],5,'폴암',41]
+];
+
+function idxOfRune(name){ return RUNES.indexOf(name)+1; }
+
+function renderRunewords(pool, owned){
+  // 실제로 쓸 수 있는 풀: 보유 + 보석 가정하에 추가 조합 가능분
+  const work=pool.slice();
+  const list=$('rwList'); list.innerHTML='';
+  RUNEWORDS.forEach(rw=>{
+    const [ko,en,runes,sockets,base,lvl]=rw;
+    const need={};
+    runes.forEach(r=>{ need[r]=(need[r]||0)+1; });
+    // 작업 사본에서 차감
+    const tmp=work.slice();
+    // 낮은 룬부터 조합해 부족분 채우기
+    for(let n=1;n<33;n++){
+      if(tmp[n]<1) continue;
+      const rec=recipeFor(n);
+      if(rec.gem && !$('gemOk').checked) continue;
+      while(tmp[n]>=rec.count){ tmp[n]-=rec.count; tmp[n+1]+=1; }
+    }
+    let ok=true, missing=[];
+    Object.keys(need).forEach(r=>{
+      const n=idxOfRune(r);
+      if((tmp[n]||0)<need[r]){ ok=false; missing.push(`${r} ${need[r]-(tmp[n]||0)}개`); }
+    });
+    // 차감 (판정 후)
+    if(ok){ Object.keys(need).forEach(r=>{ const n=idxOfRune(r); tmp[n]-=need[r]; }); }
+
+    const row=el('div','rw');
+    row.innerHTML=`<div><div class="nm">${ko} <span style="color:var(--muted);font-weight:400;font-size:.76rem">${en}</span></div>
+      <div class="runs">${runes.join(' · ')} · ${sockets}소켓 ${base} · 레벨 ${lvl}</div></div>
+      <div class="st ${ok?'ok':'no'}">${ok?'제작 가능':'부족'}</div>`;
+    list.appendChild(row);
+  });
+}
+
+/* ================= 거래 ================= */
+function initTrade(){
+  ['tAmount','tFee','tBroker','tRate','tFlat'].forEach(id=>$(id).addEventListener('input', renderTrade));
+  $('tUnit').addEventListener('change', renderTrade);
+  renderTrade();
+}
+function renderTrade(){
+  const amount=Math.max(0,+$('tAmount').value||0);
+  const unit=$('tUnit').value;
+  const fee=Math.max(0,+$('tFee').value||0)/100;
+  const broker=Math.max(0,+$('tBroker').value||0)/100;
+  const rate=Math.max(1,+$('tRate').value||0);   // 원 / 10만 CP
+  const flat=Math.max(0,+$('tFlat').value||0);
+
+  let cp, krw;
+  if(unit==='cp'){
+    cp = amount * (1-fee);
+    krw = cp / 100000 * rate;
+    krw = krw * (1-broker) - flat;
+  } else {
+    const afterFee = amount * (1-fee);
+    krw = afterFee * (1-broker) - flat;
+    cp = krw / rate * 100000;
+  }
+  cp=Math.max(0,cp); krw=Math.max(0,krw);
+
+  const res=$('tResult'); res.innerHTML='';
+  const add=(k2,v2,n2,cls)=>res.appendChild(el('div','stat '+(cls||''),
+      `<div class="k">${k2}</div><div class="v ${String(v2).length>8?'small':''}">${v2}</div><div class="n">${n2||''}</div>`));
+
+  add('실수령 CP', fmt(Math.floor(cp))+' CP', '수수료 차감 후', 'hl');
+  add('현금 환산', fmt(Math.floor(krw))+'원', `10만 CP = ${fmt(rate)}원`);
+  if(unit==='cp'){
+    add('실효 수수료', (amount>0?((1-krw/(amount/100000*rate))*100).toFixed(1):'0')+'%', 'CP→현금 전 과정');
+  } else {
+    add('실효 수수료', (amount>0?((1-krw/amount)*100).toFixed(1):'0')+'%', '판매가 대비');
+  }
+
+  $('tHint').innerHTML = unit==='cp'
+    ? `판매가 <b>${fmt(amount)} CP</b> − 거래 수수료 <b>${(fee*100)}%</b> = <b>${fmt(Math.floor(cp))} CP</b>. 이를 시세 <b>10만 CP = ${fmt(rate)}원</b>으로 환산하면 <b>${fmt(Math.floor(krw))}원</b>입니다.`
+    : `판매가 <b>${fmt(amount)}원</b>에서 수수료 <b>${(fee*100)}%</b>${broker>0?` + 중개 <b>${(broker*100)}%</b>`:''}${flat>0?` + 정산 <b>${fmt(flat)}원</b>`:''}를 차감하면 <b>${fmt(Math.floor(krw))}원</b>입니다.`;
+}
+
+/* ---------------- 시작 ---------------- */
+initFrame(); initIas(); initRune(); initTrade();
+</script>
+</body>
+</html>
