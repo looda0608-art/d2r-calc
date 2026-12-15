@@ -710,9 +710,12 @@ function renderIas(){
   const wrap=$('iTable'); wrap.innerHTML='';
   const t=el('table');
   let html='<thead><tr><th>타격 프레임</th><th>필요 장비 공속</th><th>EIAS</th><th>초당</th></tr></thead><tbody>';
+  const baseEias = sias - wsm;                  // 장비 공속 0%일 때의 EIAS
+  let startIdx = -1;
+  table.forEach((row,i)=>{ if(row[0] <= baseEias) startIdx = i; });
   table.forEach((row,i)=>{
-    const need = row[0] - sias + wsm;          // 이 구간에 필요한 IEIAS
-    if(need<0) return;                          // 0%에서 이미 더 빠름 → 도달 불가
+    if(i < startIdx) return;                    // 0%로도 도달하지 못하는 구간은 숨김
+    const need = Math.max(0, row[0] - baseEias); // 이 구간에 필요한 IEIAS
     const needIas=iasFromEias(need);
     if(needIas>300) return;
     const reached = ias >= needIas;
@@ -780,13 +783,12 @@ function renderRune(){
       if(c>0) counts[n-1]=(counts[n-1]||0)+c*rec.count;
     }
     const steps=[];
-    const from=Math.max(2, target-8);
-    if(from>2) steps.push('…');
-    for(let n=from;n<=target;n++){
-      if(n==target) break;
+    const from=Math.max(2, target-7);
+    for(let n=target-1;n>=from;n--){
       const rec=recipeFor(n);
       steps.push(`${RUNES[n-1]} ×${fmt(counts[n])}${rec.gem?` <span class="gemtag">${rec.gem}</span>`:''} → ${RUNES[n]} ×${fmt(counts[n]/rec.count)}`);
     }
+    if(from>2) steps.push(`… ${RUNES[0]}까지 이어짐`);
     chainHtml = steps.join('<br>');
     totalEl = counts[1]||0;
   }
