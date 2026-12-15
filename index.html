@@ -553,7 +553,13 @@ function eiasFromIas(ias){
 
 /* ---------------- 공통 렌더 ---------------- */
 function $(id){ return document.getElementById(id); }
-function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
+function fmt(n){ return Number(Math.round(n)).toLocaleString('ko-KR'); }
+function koNum(n){
+  if(n>=1e12) return (n/1e12).toFixed(1).replace(/\.0$/,'')+'조';
+  if(n>=1e8) return (n/1e8).toFixed(1).replace(/\.0$/,'')+'억';
+  if(n>=1e4) return (n/1e4).toFixed(1).replace(/\.0$/,'')+'만';
+  return fmt(n)+'개';
+}
 function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
 
 /* ---------------- 탭 ---------------- */
@@ -705,12 +711,14 @@ function renderIas(){
   const t=el('table');
   let html='<thead><tr><th>타격 프레임</th><th>필요 장비 공속</th><th>EIAS</th><th>초당</th></tr></thead><tbody>';
   table.forEach((row,i)=>{
-    const needIas=iasFromEias(row[0] - sias + wsm);
+    const need = row[0] - sias + wsm;          // 이 구간에 필요한 IEIAS
+    if(need<0) return;                          // 0%에서 이미 더 빠름 → 도달 불가
+    const needIas=iasFromEias(need);
+    if(needIas>300) return;
     const reached = ias >= needIas;
     const cls = i===curIdx ? 'cur' : (i===curIdx+1 ? 'next' : (reached?'':'dim'));
-    const disp = needIas>200 ? '-' : needIas+'%';
     const tf=totalFrames(row[1]);
-    html+=`<tr class="${cls}"><td>${row[1]}</td><td>${disp}</td><td>${row[0]}</td><td>${(25/tf).toFixed(2)}회</td></tr>`;
+    html+=`<tr class="${cls}"><td>${row[1]}</td><td>${needIas}%</td><td>${row[0]}</td><td>${(25/tf).toFixed(2)}회</td></tr>`;
   });
   html+='</tbody>';
   t.innerHTML=html; wrap.appendChild(t);
@@ -739,7 +747,7 @@ function initRune(){
     const box=el('div','rune');
     box.innerHTML=`<div class="rn"><b>${r}</b><i>#${n}</i></div>`;
     const inp=document.createElement('input');
-    inp.type='number'; inp.min='0'; inp.max='99'; inp.value='0'; inp.id='rune_'+n;
+    inp.type='number'; inp.min='0'; inp.max='99'; inp.value='0'; inp.id='rune_'+n; inp.setAttribute('aria-label', r+' 룬 개수');
     inp.addEventListener('input',()=>{ box.classList.toggle('has', +inp.value>0); renderRune(); });
     box.appendChild(inp);
     grid.appendChild(box);
@@ -761,31 +769,30 @@ function renderRune(){
   const target=+$('runeTarget').value;
 
   // 조합 경로
-  let chainHtml='';
-  let need=[];
-  let totalEl=0;
+  let chainHtml='', counts={}, totalEl=0, immediate='';
   if(target>=2){
-    let counts={[target]:1};
-    // 아래로 내려가며 필요한 개수 계산
+    const first=recipeFor(target-1);
+    immediate=`<b>${RUNES[target-2]} ×${first.count}</b>${first.gem?` <span class="gemtag">${first.gem}</span>`:''} → <b>${RUNES[target-1]} ×1</b>`;
+    counts={[target]:1};
     for(let n=target;n>=2;n--){
       const rec=recipeFor(n-1);
       const c=counts[n]||0;
-      if(c>0){
-        counts[n-1]=(counts[n-1]||0)+c*rec.count;
-        if(rec.gem){ need.push({rune:n-1, gem:rec.gem, qty:c}); }
-      }
+      if(c>0) counts[n-1]=(counts[n-1]||0)+c*rec.count;
     }
     const steps=[];
-    for(let n=target-1;n>=1;n--){
-      if(counts[n]>0 && recipeFor(n)){
-        const rec=recipeFor(n);
-        steps.push(`<b>${RUNES[n-1]} ×${counts[n]}</b>${rec.gem?`<span class="gemtag">${rec.gem} ×${counts[n]}</span>`:''} → ${RUNES[n]} ×${(counts[n]/rec.count).toFixed(0)}`);
-      }
+    const from=Math.max(2, target-8);
+    if(from>2) steps.push('…');
+    for(let n=from;n<=target;n++){
+      if(n==target) break;
+      const rec=recipeFor(n);
+      steps.push(`${RUNES[n-1]} ×${fmt(counts[n])}${rec.gem?` <span class="gemtag">${rec.gem}</span>`:''} → ${RUNES[n]} ×${fmt(counts[n]/rec.count)}`);
     }
     chainHtml = steps.join('<br>');
     totalEl = counts[1]||0;
   }
-  $('runeChain').innerHTML = target>=2 ? chainHtml : '목표 룬을 선택하세요.';
+  $('runeChain').innerHTML = target>=2
+    ? `<div>${immediate}</div><div style="margin-top:8px;padding-top:8px;border-top:1px dashed #233047">${chainHtml}</div>`
+    : '목표 룬을 선택하세요.';
 
   const res=$('runeResult'); res.innerHTML='';
   const add=(k2,v2,n2,cls)=>res.appendChild(el('div','stat '+(cls||''),
@@ -810,7 +817,7 @@ function renderRune(){
 
   add('보유 최고 룬', highest?('#'+highest+' '+RUNES[highest-1]):'없음', highest?RUNE_EN[highest-1]:'—');
   add('조합 후 최고 룬', highestCraftable?('#'+highestCraftable+' '+RUNES[highestCraftable-1]):'없음', highestCraftable?RUNE_EN[highestCraftable-1]:'—', 'hl');
-  add('엘 환산', fmt(totalEl||0)+'개', target>=2?`${RUNES[target-1]} 1개 기준`:'—');
+  add('엘 환산', koNum(totalEl||0), target>=2?`${RUNES[target-1]} 1개 기준`:'—');
 
   renderRunewords(pool, owned);
 }
@@ -876,7 +883,8 @@ function renderRunewords(pool, owned){
 
     const row=el('div','rw');
     row.innerHTML=`<div><div class="nm">${ko} <span style="color:var(--muted);font-weight:400;font-size:.76rem">${en}</span></div>
-      <div class="runs">${runes.join(' · ')} · ${sockets}소켓 ${base} · 레벨 ${lvl}</div></div>
+      <div class="runs">${runes.join(' · ')} · ${sockets}소켓 ${base} · 레벨 ${lvl}</div>
+      ${ok?'':`<div class="runs" style="color:#f87171">부족: ${missing.join(', ')}</div>`}</div>
       <div class="st ${ok?'ok':'no'}">${ok?'제작 가능':'부족'}</div>`;
     list.appendChild(row);
   });
