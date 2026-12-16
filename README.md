@@ -2,7 +2,7 @@
 
 디아블로2 레저렉션(D2R) 프레임·룬·거래 수수료 계산기 (정적 웹툴, 빌드 도구 없음).
 
-- `https://looda0608-art.github.io/d2r-calc/`
+- `https://loodatools.com/d2r-calc/`
 
 ## 기능
 1. 직업·형태별 시전속도(FCR)·타격회복(FHR)·막기속도(FBR) 브레이크포인트, 다음 구간까지 필요한 %, 전체 표 하이라이트
