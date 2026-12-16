@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>디아2 레저렉션 계산기 | 패캐·패힛·패블럭·공속 프레임 + 룬 업그레이드·룬워드 + 거래 수수료</title>
-<meta name="description" content="디아블로2 레저렉션(D2R) 통합 계산기. 직업별 시전속도(FCR)·타격회복(FHR)·막기속도(FBR) 브레이크포인트와 다음 프레임까지 필요한 수치, 무기 공속(WSM)·파나티시즘·버스트오브스피드까지 반영한 공격속도(IAS) 프레임, 엘~조드 룬 업그레이드 조합과 제작 가능한 룬워드, 카오스큐브 CP·현금 환산과 거래 수수료 실수령액을 로그인 없이 바로 계산합니다.">
-<meta name="keywords" content="디아2 계산기, 디아블로2 레저렉션 계산기, 패캐 계산기, 패힛 계산기, 패블럭, FCR 브레이크포인트, FHR, FBR, 공속 계산기, IAS 계산기, 무기 공속, WSM, 파나티시즘, 버스트오브스피드, 룬 업그레이드, 룬 조합, 룬워드, 영혼, 통찰, 수수께끼, 무한, 콜투암스, 카오스큐브 CP, CP 시세, 거래 수수료, 실수령">
+<title>디아2 레저렉션 계산기 | 패캐·패힛·공속 프레임 + 룬 큐빙 손익·룬워드 + 거래 수수료</title>
+<meta name="description" content="디아블로2 레저렉션(D2R) 통합 계산기. 직업별 시전속도(FCR)·타격회복(FHR)·막기속도(FBR) 브레이크포인트와 다음 프레임까지 필요한 수치, 무기 공속(WSM)·파나티시즘·버스트오브스피드까지 반영한 공격속도(IAS) 프레임, 엘~조드 룬 업그레이드 조합과 제작 가능한 룬워드, 룬 큐빙 조합·손익 계산(보유 룬으로 상위 룬 합칠 때 이득/손해와 트레더리 시세 기준 거래 환산), 카오스큐브 CP·현금 환산과 거래 수수료 실수령액을 로그인 없이 바로 계산합니다.">
+<meta name="keywords" content="디아2 계산기, 디아블로2 레저렉션 계산기, 패캐 계산기, 패힛 계산기, 패블럭, FCR 브레이크포인트, FHR, FBR, 공속 계산기, IAS 계산기, 무기 공속, WSM, 파나티시즘, 버스트오브스피드, 룬 업그레이드, 룬 조합, 룬 큐빙, 룬 큐빙 손익, 룬 시세, 룬 시세 계산기, 베르 시세, 자 시세, 이스트 시세, 룬워드, 영혼, 통찰, 수수께끼, 무한, 콜투암스, 카오스큐브 CP, CP 시세, 거래 수수료, 실수령">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="디아2 레저렉션 계산기">
 <meta name="theme-color" content="#0b101b">
@@ -47,6 +47,8 @@
         "무기 기본 공속(WSM)·장비 공속·파나티시즘·버스트오브스피드·늑대인간·프렌지 반영 IAS 프레임",
         "엘(1)~조드(33) 룬 업그레이드 필요 수량과 보석 계산",
         "보유 룬으로 제작 가능한 룬워드 판정",
+        "보유 룬 큐빙(상위 룬 조합) 손익 계산과 조합별 이득·손해 판정",
+        "룬 시세 프리셋(래더 16기 한국·Traderie) 및 33종 시세 직접 수정, 이스트·베르·자 환산",
         "카오스큐브 CP ↔ 현금 환산과 수수료 차감 실수령액"
       ]
     },
@@ -67,6 +69,11 @@
           "@type": "Question",
           "name": "룬 업그레이드에 보석이 필요한가요?",
           "acceptedAnswer": { "@type": "Answer", "text": "엘~오르트는 같은 룬 3개만으로 올라가지만, 주울부터는 같은 룬 3개에 지정 보석 1개가 필요하고, 풀부터는 같은 룬 2개에 보석 1개가 필요합니다. 조드가 최종 등급이라 조드 다음 조합은 없습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "룬을 큐빙해서 합치는 게 이득인가요, 손해인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "시세에 따라 다릅니다. 같은 룬 2개(주울 이하는 3개)와 보석을 넣어 상위 룬 1개로 올리는 조합이므로, 상위 룬 시세가 재료 룬 시세 합보다 비싸야 이득입니다. 룬 큐빙 탭에서 보유 룬을 넣으면 조합별 손익과 이스트·베르·자룬 환산 가치를 바로 보여줍니다. 디아블로2 레저렉션에서는 큐브로 상위 룬을 하위 룬으로 쪼갤 수 없어서, 쪼개기는 거래 환산으로 비교합니다." }
         },
         {
           "@type": "Question",
@@ -105,7 +112,7 @@ header.top{text-align:center;padding:26px 8px 10px}
 header.top h1{font-size:1.5rem;margin:0 0 8px;letter-spacing:-.5px}
 header.top h1 .em{color:var(--gold)}
 header.top p{margin:0;color:var(--muted);font-size:.9rem}
-nav.tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+nav.tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;
   background:rgba(10,14,24,.92);backdrop-filter:blur(8px);padding:8px 0 10px;margin:12px 0 4px;border-bottom:1px solid var(--line)}
 nav.tabs button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--muted);
   border-radius:10px;padding:9px 4px;font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s}
@@ -181,6 +188,13 @@ footer a{color:var(--muted);text-decoration:underline}
 .copybox{width:100%;background:#0d1626;border:1px dashed var(--line);border-radius:10px;padding:10px;color:#cfe3ff;font-size:.78rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:10px}
 .switchline{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:.82rem;color:var(--muted)}
 .switchline input{width:18px;height:18px;accent-color:#3b6fb8}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:9px;padding:8px 12px;font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer}
+.btn:hover{border-color:#3b6fb8}
+.cube-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.cube-price{font-size:.78rem;color:var(--muted)}
+.plus{color:var(--green)}.minus{color:var(--red)}
+.tagline{font-size:.84rem;color:#cfe3ff;margin-top:10px;line-height:1.75}
+@media(max-width:520px){nav.tabs button{font-size:.68rem;padding:8px 2px;letter-spacing:-.02em}}
 </style>
 </head>
 <body>
@@ -188,13 +202,14 @@ footer a{color:var(--muted);text-decoration:underline}
 
 <header class="top">
   <h1>⚔️ 디아2 레저렉션 <span class="em">통합 계산기</span></h1>
-  <p>패캐·패힛·패블럭 프레임 · 공격속도(IAS) · 룬 조합·룬워드 · CP·거래 수수료</p>
+  <p>패캐·패힛·패블럭 프레임 · 공격속도(IAS) · 룬 조합·룬워드 · 룬 큐빙 손익 · CP·거래 수수료</p>
 </header>
 
 <nav class="tabs" role="tablist">
   <button role="tab" aria-selected="true" data-tab="frame"><span class="ico">⏱️</span>프레임</button>
   <button role="tab" aria-selected="false" data-tab="ias"><span class="ico">⚡</span>공격속도</button>
   <button role="tab" aria-selected="false" data-tab="rune"><span class="ico">🔮</span>룬·룬워드</button>
+  <button role="tab" aria-selected="false" data-tab="cube"><span class="ico">🔁</span>룬 큐빙</button>
   <button role="tab" aria-selected="false" data-tab="trade"><span class="ico">💰</span>거래 수수료</button>
 </nav>
 
@@ -309,6 +324,63 @@ footer a{color:var(--muted);text-decoration:underline}
   </div>
 </section>
 
+<!-- ================= 5. RUNE CUBING ================= -->
+<section class="panel" id="panel-cube">
+  <div class="card">
+    <h2>🔁 룬 큐빙 <span class="em">조합·손익 계산기</span></h2>
+    <p class="sub">가진 룬을 넣으면 ① 큐브로 합쳤을 때 최고 어디까지 닿는지 ② 합치는 게 시세상 이득인지 손해인지 ③ 거래로 쪼갤 때 어디까지 받을 수 있는지 한 번에 계산합니다.</p>
+    <div class="note" style="margin-top:4px">디아2R 호라드림의 함으로는 <b>같은 룬을 합쳐 상위 룬으로 올리는 조합만</b> 가능하고, 상위 룬을 하위 룬으로 쪼개는 조합은 없습니다. 그래서 쪼개기는 “상위 룬 1개를 시세로 환산했을 때 하위 룬을 얼마어치 받을 수 있나”로 비교합니다.</div>
+    <label class="f" for="cubePreset">시세 프리셋 (예시값 · 직접 수정 가능)</label>
+    <select id="cubePreset"></select>
+    <div class="hint" id="cubePresetHint"></div>
+    <div class="row2" style="margin-top:10px">
+      <div>
+        <label class="f" for="cubeIstKrw">이스트 1개 시세 (원) — 원 환산용</label>
+        <input id="cubeIstKrw" type="number" inputmode="numeric" min="0" step="10" value="326">
+      </div>
+      <div>
+        <label class="f" for="cubeTarget">목표 룬 (원가 비교)</label>
+        <select id="cubeTarget"></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎒 보유 룬 <span class="em">개수 입력</span></h2>
+    <p class="sub">가진 룬만 적으면 됩니다. 예: 이스트 4개 · 굴 2개. (처음에는 예시값이 들어 있으니 실제 보유량으로 바꿔 보세요.)</p>
+    <div class="runeGrid" id="cubeRuneGrid"></div>
+    <div class="cube-row">
+      <button type="button" class="btn" id="cubeClear">보유량 비우기</button>
+      <span class="cube-price" id="cubeOwnedHint"></span>
+    </div>
+    <details>
+      <summary>룬별 시세 33종 직접 수정 (이스트 1개 = 1.00 기준)</summary>
+      <div class="runeGrid" id="cubePriceGrid"></div>
+      <div class="hint">숫자를 고치면 프리셋이 “직접 입력”으로 바뀝니다. 프리셋을 다시 고르면 예시값으로 되돌아갑니다.</div>
+    </details>
+  </div>
+
+  <div class="result" id="cubeSummary"></div>
+  <div class="hint" id="cubeSummaryHint"></div>
+
+  <div class="card">
+    <h2>📋 보유 룬으로 가능한 조합 손익</h2>
+    <div class="tablewrap" id="cubeRecipeTable"></div>
+    <div class="hint" id="cubeRecipeHint"></div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 목표 룬 <span class="em">원가 비교</span></h2>
+    <div id="cubeTargetOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>💱 주요 룬 거래 환산표 <span class="em">쪼갤 때·합칠 때</span></h2>
+    <div class="tablewrap" id="cubeConvertTable"></div>
+    <div class="hint" id="cubeConvertHint"></div>
+  </div>
+</section>
+
 <!-- ================= 4. TRADE ================= -->
 <section class="panel" id="panel-trade">
   <div class="card">
@@ -378,6 +450,10 @@ footer a{color:var(--muted);text-decoration:underline}
   <p>룬은 엘(1)부터 조드(33)까지 33단계입니다. 엘~오르트는 같은 룬 3개만 넣으면 한 단계 올라가고, 주울(10)부터는 같은 룬 3개에 지정 보석 1개가 추가됩니다. 풀(21)부터는 같은 룬 2개에 보석 1개면 되고, 조드가 마지막이라 그 다음 조합은 없습니다. 보석은 최하급 → 하급 → 일반 → 상급 순서로 요구 등급이 올라가고, 종류는 토파즈·자수정·사파이어·루비·에메랄드·다이아몬드 순으로 돌아갑니다.</p>
   <p>실전에서는 “룬을 모아 상위 룬을 만든다”보다 “하위 룬 여러 개를 팔아 상위 룬 하나를 산다”가 효율적인 경우가 많습니다. 조합은 같은 룬 3개(또는 2개)를 태우기 때문에 수량 대비 손실이 크기 때문입니다. 이 계산기는 조합에 필요한 최소 재료를 보여주고, 보유 룬으로 바로 만들 수 있는 룬워드를 표시해 그 판단을 돕습니다.</p>
 
+  <h3 class="sec">룬 큐빙 손익 — 합칠 때 이득인지 손해인지</h3>
+  <p>호라드림의 함에서 같은 룬 3개(주울 #10부터는 보석 1개 추가, 풀 #21부터는 같은 룬 2개+보석 1개)를 넣으면 한 단계 위 룬 1개가 나옵니다. 마지막 조드(#33)를 만들 때까지 단계별로 필요한 보석은 최하급 → 하급 → 일반 → 상급 순으로 올라가고, 종류는 토파즈·자수정·사파이어·루비·에메랄드·다이아몬드 순으로 돌아갑니다. 중요한 점은 <b>큐브로는 상위 룬을 하위 룬으로 쪼갤 수 없다</b>는 것입니다. 그래서 “쪼개기”는 거래로만 가능하고, 계산기에서는 시세 환산으로 비교합니다.</p>
+  <p>합치는 게 이득인지는 시세 판단입니다. 예를 들어 수르 2개 + 상급 자수정으로 베르 1개를 만드는 것은, 베르 1개의 시세가 수르 2개 시세보다 비싸야만 이득입니다. 래더 16기 한국 시세(2026-12-16 기준)에서는 대부분의 상위 룬 조합이 손해로 나와 “재료를 팔아 상위 룬을 사는” 쪽이 유리했다는 점을 계산기의 ‘룬 큐빙’ 탭에서 바로 확인할 수 있습니다. 반대로 거래 환산값(예: 베르 1개 = 이스트 16개어치)과 큐브 조합비(베르 1개를 이스트로 만들려면 이스트 64개)를 나란히 보면 왜 하위 룬을 모아 합치는 것보다 사고파는 것이 편한지도 보입니다. 시세는 매일 달라지므로 프리셋을 고른 니 직접 수정해 쓰세요.</p>
+
   <h3 class="sec">거래 수수료와 CP 환산</h3>
   <p>카오스큐브(카큐)는 사이트 전용 화폐인 CP로 아이템을 거래합니다. 거래가 성사되면 판매 대금에서 약 5%의 수수료가 빠지고, 남은 CP는 사이트 안에서만 쓸 수 있습니다. 현금화하려면 회원 간 거래(중고나라·트레디아·매니아 등)를 거치는데, 이때 시세는 10만 CP당 4만 원대 후반에서 형성됩니다. 사이트 정가 충전이 1 CP = 1원이라는 점을 감안하면, 시세로 CP를 구매하는 쪽이 훨씬 저렴합니다.</p>
   <p>반대로 물건을 팔아 현금을 만드는 경우에는 ① 아이템 판매가(CP) → ② 카큐 수수료 5% 차감 → ③ 남은 CP × 시세 → ④ 중개·정산 수수료 차감 순서로 계산해야 실제 수령액이 나옵니다. 이 계산기는 이 4단계를 한 번에 계산합니다.</p>
@@ -387,6 +463,7 @@ footer a{color:var(--muted);text-decoration:underline}
   <details><summary>패힛은 얼마나 맞춰야 하나요?</summary><p>사냥에서는 86% 부근(원소술사 7프레임, 성기사 4프레임)이 무난하고, PvP나 근접 빌드는 그 이상을 노립니다. 최대 HP의 1/12 이상 피해를 받으면 경직이 걸리므로, 몬스터가 강한 지역에서는 패힛이 사망률을 크게 바꿉니다.</p></details>
   <details><summary>무기를 바꿨더니 필요한 공속이 달라졌어요.</summary><p>정상입니다. 공속 계산에는 무기 고유 공속(WSM)이 포함되기 때문에 페이즈 블레이드(-30)와 썬더 몰(+20)은 같은 장비 공속에서도 결과가 크게 다릅니다. 계산기에서 무기를 고르면 WSM이 자동 입력됩니다.</p></details>
   <details><summary>룬워드를 만들려면 소켓은 몇 개인가요?</summary><p>룬워드마다 요구 소켓 수가 정해져 있고, 순서까지 정확히 넣어야 합니다. 이 계산기의 룬워드 목록에 요구 룬과 소켓 수를 함께 표시했으니, 베이스 아이템의 최대 소켓 수와 비교해 준비하세요.</p></details>
+  <details><summary>룬을 큐빙해서 합치는 게 이득인가요, 손해인가요?</summary><p>시세에 따라 다릅니다. 같은 룬 2개(주울 이하는 3개)와 보석을 넣어 상위 룬 1개로 올리는 조합이므로, 상위 룬 시세가 재료 룬 시세 합보다 비싸야 이득입니다. ‘룬 큐빙’ 탭에서 보유 룬을 넣으면 조합별 손익과 이스트·베르·자룬 환산 가치를 바로 보여줍니다. 디아블로2 레저렉션에서는 큐브로 상위 룬을 하위 룬으로 쪼갤 수 없기 때문에 쪼개기는 거래 환산으로 비교합니다.</p></details>
   <details><summary>CP 시세는 어디서 확인하나요?</summary><p>카오스큐브 내 거래 게시판, 트레디아 통합 거래, 겜스닥 같은 시세 사이트에서 확인할 수 있습니다. 래더 초반과 후반의 차이가 크므로, 거래 직전에 확인해 계산기의 CP 시세를 수정하는 것이 정확합니다.</p></details>
 
   <h3 class="sec">데이터 출처와 면책</h3>
@@ -920,6 +997,228 @@ function renderRunewords(pool, owned){
   });
 }
 
+/* ================= 룬 큐빙 손익 ================= */
+const CUBE_PRESETS = {
+  kr16: {
+    name: '래더 16기 한국 (2026-12-16) · 겜스닥 룬 시세표',
+    istKrw: 326,
+    hint: '2026-12-16 래더 16기 겜스닥 룬 시세표(이스트 326원) 기준입니다. 저급 룬(#1~#21)과 일부 중급 룬은 거래가 드물어 예시 추정값이니 실제 호가에 맞게 직접 고치세요.',
+    ist: [0.0031,0.0031,0.0031,0.0031,0.0061,0.0061,0.0092,0.0092,0.0123,0.0153,0.0184,0.0245,0.0307,0.0368,0.046,0.046,0.0613,0.0613,0.0767,0.092,0.184,0.6135,0.4601,1,1.8098,1.5675,2.454,5.0736,8.9571,16.4325,20.181,7.2853,11.9018]
+  },
+  traderie: {
+    name: '글로벌 Traderie 밸류 (2026-12) · 이스트=1 환산',
+    istKrw: 0,
+    hint: '트레더리 밸류 리스트(2026년 12월)를 이스트=1 기준 상대 비율로 환산했습니다. 글로벌 거래 기준이라 한국 서버 시세(자>베르)와 순서가 다를 수 있습니다.',
+    ist: [0.005,0.005,0.005,0.005,0.005,0.005,0.006,0.006,0.006,0.006,0.005,0.006,0.006,0.005,0.01,0.01,0.0625,0.0625,0.0625,0.125,0.25,0.375,0.625,1,1.5625,3.125,4.6875,7.8125,10.9375,21.875,18.75,2.5,5.625]
+  }
+};
+
+function istNum(v){
+  if (!isFinite(v) || v===0) return '0';
+  const a=Math.abs(v);
+  if(a>=1000) return fmt(Math.round(v));
+  if(a>=10) return v.toFixed(2).replace(/\.?0+$/,'');
+  if(a>=1) return v.toFixed(2).replace(/\.?0+$/,'');
+  if(a>=0.01) return v.toFixed(3).replace(/\.?0+$/,'');
+  return v.toFixed(4).replace(/\.?0+$/,'');
+}
+function cubeWon(v){
+  const k=Math.max(0,+$('cubeIstKrw').value||0);
+  return k>0 ? '≈ '+fmt(Math.round(v*k))+'원' : '—';
+}
+function cubeVal(counts, price){
+  let v=0; for(let n=1;n<=33;n++) v+=(counts[n]||0)*price[n];
+  return v;
+}
+function cubeSim(owned, stopAt){
+  const pool=owned.slice();
+  const crafted=new Array(34).fill(0);
+  const steps=[];
+  for(let n=1;n<33;n++){
+    if (stopAt && n+1 > stopAt) break;
+    const rec=recipeFor(n);
+    const times=Math.floor(pool[n]/rec.count);
+    if (times>0){
+      pool[n]-=times*rec.count;
+      pool[n+1]+=times;
+      crafted[n+1]+=times;
+      steps.push({from:n, to:n+1, times:times, count:rec.count, gem:rec.gem});
+    }
+  }
+  return {pool:pool, crafted:crafted, steps:steps};
+}
+function cubeReadPrice(){
+  const a=new Array(34).fill(0);
+  for(let n=1;n<=33;n++) a[n]=Math.max(0, +$('price_'+n).value||0);
+  return a;
+}
+function cubeReadOwned(){
+  const a=new Array(34).fill(0);
+  for(let n=1;n<=33;n++) a[n]=Math.max(0, Math.floor(+$('cube_'+n).value||0));
+  return a;
+}
+function loadCubePreset(key){
+  const p=CUBE_PRESETS[key];
+  p.ist.forEach((v,i)=>{ $('price_'+(i+1)).value=String(Math.round(v*100000)/100000); });
+  if (p.istKrw) $('cubeIstKrw').value=p.istKrw;
+  $('cubePreset').value=key;
+  $('cubePresetHint').textContent=p.hint;
+  renderCube();
+}
+function initCube(){
+  const sel=$('cubePreset');
+  Object.keys(CUBE_PRESETS).forEach(k=>{ const o=el('option'); o.value=k; o.textContent=CUBE_PRESETS[k].name; sel.appendChild(o); });
+  const oc=el('option'); oc.value='custom'; oc.textContent='직접 입력 (내가 고친 값)'; sel.appendChild(oc);
+  sel.addEventListener('change',()=>{ if(sel.value!=='custom') loadCubePreset(sel.value); });
+
+  const g=$('cubeRuneGrid');
+  RUNES.forEach((r,i)=>{
+    const n=i+1;
+    const box=el('div','rune');
+    box.innerHTML=`<div class="rn"><b>${r}</b><i>#${n}</i></div>`;
+    const inp=document.createElement('input');
+    inp.type='number'; inp.min='0'; inp.max='9999'; inp.step='1'; inp.inputMode='numeric';
+    inp.value=(n===24 ? 4 : (n===25 ? 2 : 0));
+    inp.id='cube_'+n; inp.setAttribute('aria-label', r+' 보유 개수');
+    inp.addEventListener('input',()=>{ box.classList.toggle('has', +inp.value>0); renderCube(); });
+    box.appendChild(inp);
+    box.classList.toggle('has', +inp.value>0);
+    g.appendChild(box);
+  });
+
+  const pg=$('cubePriceGrid');
+  RUNES.forEach((r,i)=>{
+    const n=i+1;
+    const box=el('div','rune');
+    box.innerHTML=`<div class="rn"><b>${r}</b><i>#${n}</i></div>`;
+    const inp=document.createElement('input');
+    inp.type='number'; inp.min='0'; inp.step='any'; inp.inputMode='decimal';
+    inp.id='price_'+n; inp.setAttribute('aria-label', r+' 시세 (이스트 기준)');
+    inp.addEventListener('input',()=>{ $('cubePreset').value='custom'; $('cubePresetHint').textContent='직접 고친 시세로 계산 중입니다. 예시값으로 되돌리려면 위 프리셋을 다시 고르세요.'; renderCube(); });
+    box.appendChild(inp);
+    pg.appendChild(box);
+  });
+
+  const ts=$('cubeTarget');
+  for(let n=2;n<=33;n++){ const o=el('option'); o.value=n; o.textContent=`#${n} ${RUNES[n-1]} (${RUNE_EN[n-1]})`; ts.appendChild(o); }
+  ts.value=30;
+  ts.addEventListener('change', renderCube);
+  $('cubeIstKrw').addEventListener('input', renderCube);
+  $('cubeClear').addEventListener('click',()=>{
+    for(let n=1;n<=33;n++){ const inp=$('cube_'+n); inp.value='0'; inp.parentNode.classList.remove('has'); }
+    renderCube();
+  });
+  loadCubePreset('kr16');
+}
+
+function renderCube(){
+  if (!$('cubeSummary')) return;
+  const price=cubeReadPrice(), owned=cubeReadOwned();
+  const before=cubeVal(owned,price);
+  const sim=cubeSim(owned);
+  const after=cubeVal(sim.pool,price);
+  const diff=after-before;
+  const pct=before>0 ? diff/before*100 : 0;
+
+  /* 요약 */
+  const res=$('cubeSummary'); res.innerHTML='';
+  const add=(k,v,n,cls)=>res.appendChild(el('div','stat '+(cls||''),
+      `<div class="k">${k}</div><div class="v ${String(v).replace(/<[^>]+>/g,'').length>9?'small':''}">${v}</div><div class="n">${n||''}</div>`));
+  add('큐빙 전 보유 가치', istNum(before)+' <span style="font-size:.55em;color:var(--muted)">Ist</span>', cubeWon(before)+(price[30]>0?' · 베르 '+istNum(before/price[30])+'개':''), '');
+  add('큐빙 후 가치', istNum(after)+' <span style="font-size:.55em;color:var(--muted)">Ist</span>', cubeWon(after)+(price[30]>0?' · 베르 '+istNum(after/price[30])+'개':''), before>0?'hl':'');
+  const scls = diff>1e-9 ? 'plus' : (diff<-1e-9 ? 'minus' : '');
+  const sign = diff>0 ? '+' : (diff<0 ? '−' : '');
+  add('큐빙 손익', `<span class="${scls}">${sign}${istNum(Math.abs(diff))} Ist</span>`,
+      before>0 ? `<span class="${scls}">${diff>0?'이득 ':diff<0?'손해 ':''}${pct>=0?'+':''}${pct.toFixed(1)}%</span>` : '보유 룬을 입력하세요', '');
+
+  let hasOwned=false; for(let n=1;n<=33;n++){ if(owned[n]>0){ hasOwned=true; break; } }
+  const changes=[];
+  for(let n=33;n>=1;n--){ if((sim.pool[n]||0)!==(owned[n]||0)) changes.push(RUNES[n-1]+' '+owned[n]+'→'+sim.pool[n]); }
+  let hi=0, hi0=0;
+  for(let n=33;n>=1;n--){ if((sim.pool[n]||0)>0){ hi=n; break; } }
+  for(let n=33;n>=1;n--){ if((owned[n]||0)>0){ hi0=n; break; } }
+  $('cubeSummaryHint').innerHTML = hasOwned
+    ? `보유 최고 룬 <b>${hi0?('#'+hi0+' '+RUNES[hi0-1]):'없음'}</b> → 큐빙 후 최고 룬 <b>${hi?('#'+hi+' '+RUNES[hi-1]):'없음'}</b>`+(changes.length?` · 바뀐 룬: ${changes.join(', ')}`:' · 바뀐 룬 없음')+' · 보석(사파이어 등) 가치는 계산에서 제외했습니다.'
+    : '보유 룬 개수를 넣으면 큐빙 손익이 계산됩니다.';
+
+  /* 가능한 조합 손익 */
+  const tw=$('cubeRecipeTable');
+  if(!sim.steps.length){
+    tw.innerHTML='<div style="padding:14px;color:var(--muted);font-size:.83rem">보유 룬으로 바로 가능한 조합이 아직 없습니다. 위 보유 룬 칸에 가진 개수를 넣어 보세요.</div>';
+    $('cubeRecipeHint').textContent='';
+  } else {
+    const rows=sim.steps.map(st=>{
+      const inVal=st.times*st.count*price[st.from];
+      const outVal=st.times*price[st.to];
+      const d=outVal-inVal; const p=inVal>0 ? d/inVal*100 : 0;
+      return Object.assign({}, st, {inVal:inVal, outVal:outVal, d:d, p:p});
+    }).sort((a,b)=>b.p-a.p);
+    let h='<table><thead><tr><th>조합</th><th>가능</th><th>가치(재료→결과)</th><th>차익</th></tr></thead><tbody>';
+    rows.forEach(r=>{
+      const gem=r.gem ? ` <span class="gemtag">${r.gem}</span>` : '';
+      const badge = r.d>1e-9 ? '<span class="badge ok">이득</span>' : (r.d<-1e-9 ? '<span class="badge no">손해</span>' : '<span class="badge">본전</span>');
+      h+=`<tr><td style="text-align:left">${RUNES[r.from-1]} ×${r.count}${gem} → <b>${RUNES[r.to-1]}</b></td>`+
+         `<td>×${fmt(r.times)}</td>`+
+         `<td>${istNum(r.inVal)} → ${istNum(r.outVal)}</td>`+
+         `<td class="${r.d>0?'plus':(r.d<0?'minus':'')}">${r.d>0?'+':(r.d<0?'−':'')}${istNum(Math.abs(r.d))} (${r.p>=0?'+':''}${r.p.toFixed(1)}%) ${badge}</td></tr>`;
+    });
+    h+='</tbody></table>';
+    tw.innerHTML=h;
+    $('cubeRecipeHint').innerHTML=`보유 룬으로 <b>${rows.length}종</b> 조합이 가능합니다. 차익은 결과 룬 시세에서 재료 룬 시세(수량×시세)를 뺀 값(이스트 기준, 보석 값 제외)입니다. <span class="plus">초록 = 합치면 이득</span>, <span class="minus">빨강 = 재료를 팔아 상위 룬을 사는 게 유리</span>.`;
+  }
+
+  renderCubeTarget(price, owned);
+  renderCubeConvert(price);
+}
+
+function renderCubeTarget(price, owned){
+  const T=+$('cubeTarget').value;
+  const rec=recipeFor(T-1);
+  const inVal=rec.count*price[T-1];
+  const outVal=price[T];
+  const d=outVal-inVal; const p=inVal>0 ? d/inVal*100 : 0;
+  const simT=cubeSim(owned, T);
+  const made=simT.crafted[T];
+  const counts={}; counts[T]=1;
+  for(let n=T;n>=2;n--){ const rc=recipeFor(n-1); const c=counts[n]||0; if(c>0) counts[n-1]=(counts[n-1]||0)+c*rc.count; }
+  const from=Math.max(2, T-5);
+  let chain='';
+  for(let n=T-2;n>=from;n--){ const rc=recipeFor(n); chain+=`${RUNES[n-1]} ×${fmt(counts[n]||0)}${rc.gem?` <span class="gemtag">${rc.gem}</span>`:''} → ${RUNES[n]} ×${fmt((counts[n]||0)/rc.count)}<br>`; }
+  if(from>2) chain+='… 엘(El)까지 이어짐';
+  const sign = d>0?'+':(d<0?'−':'');
+  const cls = d>1e-9?'plus':(d<-1e-9?'minus':'');
+  $('cubeTargetOut').innerHTML=
+    `<div class="tagline" style="margin-top:0">목표: <b>#${T} ${RUNES[T-1]} (${RUNE_EN[T-1]})</b></div>`+
+    `<div class="chain"><b>${RUNES[T-2]} ×${rec.count}</b>${rec.gem?` <span class="gemtag">${rec.gem}</span>`:''} → <b>${RUNES[T-1]} ×1</b><div style="margin-top:8px;padding-top:8px;border-top:1px dashed #233047">${chain}</div></div>`+
+    `<div class="result">`+
+      `<div class="stat"><div class="k">재료 시세 (${RUNES[T-2]} ×${rec.count})</div><div class="v small">${istNum(inVal)} Ist</div><div class="n">${cubeWon(inVal)}</div></div>`+
+      `<div class="stat"><div class="k">목표 룬 시세</div><div class="v small">${istNum(outVal)} Ist</div><div class="n">${cubeWon(outVal)}</div></div>`+
+      `<div class="stat hl"><div class="k">큐빙 손익</div><div class="v small ${cls}">${sign}${istNum(Math.abs(d))} Ist</div><div class="n">${inVal>0 ? ((d>0?'이득 +':'손해 ')+p.toFixed(1)+'%'+(d<0?' · 거래가 유리':'')) : '시세를 입력하세요'}</div></div>`+
+    `</div>`+
+    `<div class="hint">보유 룬으로 지금 <b>${RUNES[T-1]} ${fmt(made)}개</b> 새로 제작 가능합니다(기존 보유 ${fmt(owned[T]||0)}개 별도 · 아래 룬을 전부 합치는 시뮬레이션 기준). 한 단계 조합에는 ${RUNES[T-2]} ${rec.count}개${rec.gem?' + '+rec.gem+' 1개':''}가 필요합니다.</div>`;
+}
+
+function renderCubeConvert(price){
+  const MAJOR=[21,22,23,24,25,26,27,28,29,30,31,32,33];
+  let h='<table><thead><tr><th>룬</th><th>시세(Ist)</th><th>원 환산</th><th>베르 환산</th><th>자 환산</th><th>큐빙 직전 조합</th><th>직전 재료 대비</th></tr></thead><tbody>';
+  MAJOR.forEach(T=>{
+    const rec=recipeFor(T-1);
+    const inVal=rec.count*price[T-1];
+    const d=price[T]-inVal; const p=inVal>0 ? d/inVal*100 : 0;
+    const badge = d>1e-9 ? `<span class="badge ok">+${p.toFixed(1)}%</span>` : (d<-1e-9 ? `<span class="badge no">${p.toFixed(1)}%</span>` : '<span class="badge">0%</span>');
+    h+=`<tr><td style="text-align:left;font-weight:700">${RUNES[T-1]} <span style="color:var(--muted);font-weight:400">#${T}</span></td>`+
+       `<td>${istNum(price[T])}</td><td>${cubeWon(price[T])}</td>`+
+       `<td>${price[30]>0?istNum(price[T]/price[30]):'—'}</td><td>${price[31]>0?istNum(price[T]/price[31]):'—'}</td>`+
+       `<td>${RUNES[T-2]}×${rec.count}${rec.gem?' + '+rec.gem:''}</td><td>${badge}</td></tr>`;
+  });
+  h+='</tbody></table>';
+  $('cubeConvertTable').innerHTML=h;
+  $('cubeConvertHint').innerHTML = (price[30]>0
+    ? `가로줄 읽는 법: <b>베르 1개 = 이스트 ${istNum(price[30])}개어치 · 자 ${istNum(price[31]>0?price[30]/price[31]:0)}개어치 · 로 ${istNum(price[28]>0?price[30]/price[28]:0)}개어치</b>. `
+    : '')
+    + `큐브로는 상위 룬을 쪼갤 수 없으므로 “이스트 환산” 값이 상위 룬 1개를 거래로 쪼갤 때 받을 수 있는 이론치입니다. “직전 재료 대비”가 <span class="plus">초록(+)</span>이면 큐빙해서 올리는 게 이득, <span class="minus">빨강(−)</span>이면 재료를 팔아 목표 룬을 사는 게 유리합니다. (표는 좌우로 넘겨 보세요)`;
+}
+
 /* ================= 거래 ================= */
 function initTrade(){
   ['tAmount','tFee','tBroker','tRate','tFlat'].forEach(id=>$(id).addEventListener('input', renderTrade));
@@ -964,7 +1263,7 @@ function renderTrade(){
 }
 
 /* ---------------- 시작 ---------------- */
-initFrame(); initIas(); initRune(); initTrade();
+initFrame(); initIas(); initRune(); initCube(); initTrade();
 </script>
 </body>
 </html>
